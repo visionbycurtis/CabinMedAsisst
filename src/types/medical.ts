@@ -14,7 +14,8 @@ export interface VitalEntry {
   timestamp: string // ISO 8601
   bp?: string // mmHg, z. B. "120/80"
   hr?: number // Schläge/min
-  bz?: number // Einheit wird mit der Eingabeoberfläche festgelegt.
+  bz?: number
+  bzUnit?: 'mg/dL' | 'mmol/L'
   spo2?: number // Prozent
   temperature?: number // °C
   note?: string
@@ -28,5 +29,5 @@ export interface AppState {
   crewLang: CrewLang | null
   patientLang: PatientLang | null
   skmelSelections: SkmelSelection[]
-  vitals: VitalEntry[]
+  vitalHistory: VitalEntry[]
 }

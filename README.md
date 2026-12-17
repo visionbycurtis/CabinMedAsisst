@@ -16,7 +16,7 @@ React · TypeScript · Vite · Tailwind CSS · Lucide Icons (`lucide-react`) · 
 
 ## Projektstatus
 
-**Phase 2 – Sprachgrundlage:** Vite/React, Mobile-First-Einstieg, lokale Zustandsablage und eine Offline-App-Shell sind eingerichtet. Crew- und Patientensprache sind auswählbar; die Übersetzungen für den Fragebogen liegen vor. Medizinische Eingaben, Crew-Übersicht und Export folgen in späteren Phasen; der Flugmodus-Test auf echten Geräten steht noch aus. Die Umsetzungsschritte stehen in [PLAN.md](PLAN.md).
+**Phase 3 – Erfassung:** Crew- und Patientensprache sind auswählbar. Der sechsteilige SKMEL-Fragebogen und die Vitalwerte-Historie mit Messwert-Presets, Eingabeprüfung und lokalem Speichern sind umgesetzt. Crew-Übersicht und Export folgen in Phase 4; der Flugmodus-Test auf echten Geräten steht noch aus. Die Umsetzungsschritte stehen in [PLAN.md](PLAN.md).
 
 ## Lokal starten
 

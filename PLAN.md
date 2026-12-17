@@ -21,12 +21,12 @@ Ziel: eine mobile-first, web-first Kommunikations- und Dokumentationshilfe für 
 
 ## Phase 3: Kern-Screens (Flow)
 
-- [ ] **Screen 1 – Crew-Sprache:** `Deutsch` oder `English` auswählen; unmittelbar zu Screen 2 wechseln.
-- [ ] **Screen 2 – Patientensprache:** `en`, `de`, `ja` aktiv anbieten; weitere Sprachen als klar deaktivierte Platzhalter anzeigen.
-- [ ] **Screen 3 – Erfassung:** Tabs für SKMEL-Fragebogen und Vitalwerte anbieten; Eingaben beim Tab- und Sprachwechsel erhalten.
-- [ ] SKMEL-Fragebogen in Patientensprache mit Mehrfachauswahl umsetzen; Antworten eindeutig und sprachunabhängig speichern.
-- [ ] Vitalwerte `BP`, `HR`, `BZ`, `SpO₂`, `T` und Notiz mit Zeitstempel erfassen; Einheiten und Plausibilitäts-/Eingabeprüfung festlegen, Verlauf lokal speichern.
-- [ ] Bedienbarkeit auf kleinen Displays, Tastaturnavigation, Screenreader-Labels und ausreichende Kontraste prüfen.
+- [x] **Screen 1 – Crew-Sprache:** `Deutsch` oder `English` auswählen; unmittelbar zu Screen 2 wechseln.
+- [x] **Screen 2 – Patientensprache:** `en`, `de`, `ja` aktiv anbieten; weitere Sprachen als klar deaktivierte Platzhalter anzeigen.
+- [x] **Screen 3 – Erfassung:** Tabs für SKMEL-Fragebogen und Vitalwerte anbieten; Eingaben beim Tab- und Sprachwechsel erhalten (ungespeicherte Messwerte bis zum Neuladen im Arbeitsspeicher).
+- [x] SKMEL-Fragebogen in Patientensprache mit Mehrfachauswahl umsetzen; Antworten eindeutig und sprachunabhängig speichern.
+- [x] Vitalwerte `BP`, `HR`, `BZ`, `SpO₂`, `T` und Notiz mit Zeitstempel erfassen; Einheiten und Plausibilitäts-/Eingabeprüfung festlegen, Verlauf lokal speichern.
+- [x] Mobile-First-Bedienflächen, Tastaturnavigation, Screenreader-Labels und Kontraste im Code berücksichtigen; Gerätetests bleiben in Phase 5 offen.
 
 ## Phase 4: Crew-Übersetzung & Export
 

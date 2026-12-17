@@ -75,6 +75,8 @@ export interface Translation {
   skmel: SkmelTranslations
   vitals: {
     bp: string
+    systolic: string
+    diastolic: string
     hr: string
     bz: string
     spo2: string
@@ -84,6 +86,14 @@ export interface Translation {
     units: { bp: string; hr: string; spo2: string; temperature: string }
     // BZ-Einheit und Umrechnung werden vor der Vitalwerte-Erfassung festgelegt.
     glucoseUnitPending: string
+    glucoseUnit: string
+    saveMeasurement: string
+    invalidInput: string
+    incompleteBp: string
+    emptyMeasurement: string
+    deleteMeasurement: string
+    deleteConfirm: string
+    quickValues: string
   }
   crewModal: {
     open: string
@@ -213,11 +223,20 @@ export const translations = {
       },
     },
     vitals: {
-      bp: 'Blutdruck (BP)', hr: 'Herzfrequenz (HR)', bz: 'Blutzucker (BZ)',
+      bp: 'Blutdruck (BP)', systolic: 'SYS', diastolic: 'DIA',
+      hr: 'Herzfrequenz (HR)', bz: 'Blutzucker (BZ)',
       spo2: 'Sauerstoffsättigung (SpO₂)', temperature: 'Temperatur (T)',
       note: 'Notiz', timestamp: 'Zeitpunkt',
       units: { bp: 'mmHg', hr: 'Schläge/min', spo2: '%', temperature: '°C' },
       glucoseUnitPending: 'Blutzucker-Einheit vor der Eingabe auswählen',
+      glucoseUnit: 'Blutzucker-Einheit',
+      saveMeasurement: 'Messung speichern',
+      invalidInput: 'Bitte Messwerte innerhalb der angegebenen Bereiche eingeben.',
+      incompleteBp: 'Für den Blutdruck bitte SYS und DIA gemeinsam eingeben.',
+      emptyMeasurement: 'Bitte mindestens einen Messwert oder eine Notiz eingeben.',
+      deleteMeasurement: 'Messung löschen',
+      deleteConfirm: 'Diese Messung wirklich löschen?',
+      quickValues: 'Schnellwerte',
     },
     crewModal: {
       open: 'Crew-Übersicht öffnen', title: 'Übersicht für die Crew',
@@ -335,11 +354,20 @@ export const translations = {
       },
     },
     vitals: {
-      bp: 'Blood pressure (BP)', hr: 'Heart rate (HR)', bz: 'Blood glucose (BZ)',
+      bp: 'Blood pressure (BP)', systolic: 'SYS', diastolic: 'DIA',
+      hr: 'Heart rate (HR)', bz: 'Blood glucose (BZ)',
       spo2: 'Oxygen saturation (SpO₂)', temperature: 'Temperature (T)',
       note: 'Note', timestamp: 'Time',
       units: { bp: 'mmHg', hr: 'beats/min', spo2: '%', temperature: '°C' },
       glucoseUnitPending: 'Choose a blood glucose unit before entering a value',
+      glucoseUnit: 'Blood glucose unit',
+      saveMeasurement: 'Save measurement',
+      invalidInput: 'Enter values within the indicated ranges.',
+      incompleteBp: 'Enter both SYS and DIA for blood pressure.',
+      emptyMeasurement: 'Enter at least one measurement or a note.',
+      deleteMeasurement: 'Delete measurement',
+      deleteConfirm: 'Delete this measurement?',
+      quickValues: 'Quick values',
     },
     crewModal: {
       open: 'Open crew summary', title: 'Crew summary',
@@ -457,11 +485,20 @@ export const translations = {
       },
     },
     vitals: {
-      bp: '血圧 (BP)', hr: '心拍数 (HR)', bz: '血糖値 (BZ)',
+      bp: '血圧 (BP)', systolic: '最高血圧 (SYS)', diastolic: '最低血圧 (DIA)',
+      hr: '心拍数 (HR)', bz: '血糖値 (BZ)',
       spo2: '酸素飽和度 (SpO₂)', temperature: '体温 (T)',
       note: 'メモ', timestamp: '測定時刻',
       units: { bp: 'mmHg', hr: '回/分', spo2: '%', temperature: '°C' },
       glucoseUnitPending: '血糖値を入力する前に単位を選択してください',
+      glucoseUnit: '血糖値の単位',
+      saveMeasurement: '測定値を保存',
+      invalidInput: '表示された範囲内の値を入力してください。',
+      incompleteBp: '血圧は最高血圧と最低血圧の両方を入力してください。',
+      emptyMeasurement: '測定値かメモを少なくとも1つ入力してください。',
+      deleteMeasurement: '測定値を削除',
+      deleteConfirm: 'この測定値を削除しますか？',
+      quickValues: '入力候補',
     },
     crewModal: {
       open: '乗務員向けの一覧を開く', title: '乗務員向けの一覧',

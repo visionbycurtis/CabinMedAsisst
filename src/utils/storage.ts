@@ -10,7 +10,7 @@ export const initialState = (): AppState => ({
   crewLang: null,
   patientLang: null,
   skmelSelections: [],
-  vitals: [],
+  vitalHistory: [],
 })
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -38,6 +38,7 @@ const isVital = (value: unknown): value is VitalEntry =>
   (value.bp === undefined || typeof value.bp === 'string') &&
   isOptionalNumber(value.hr) &&
   isOptionalNumber(value.bz) &&
+  (value.bzUnit === undefined || value.bzUnit === 'mg/dL' || value.bzUnit === 'mmol/L') &&
   isOptionalNumber(value.spo2) &&
   isOptionalNumber(value.temperature) &&
   (value.note === undefined || typeof value.note === 'string')
@@ -50,8 +51,8 @@ const isAppState = (value: unknown): value is AppState =>
   (value.patientLang === null || isPatientLang(value.patientLang)) &&
   Array.isArray(value.skmelSelections) &&
   value.skmelSelections.every(isSelection) &&
-  Array.isArray(value.vitals) &&
-  value.vitals.every(isVital)
+  Array.isArray(value.vitalHistory) &&
+  value.vitalHistory.every(isVital)
 
 export function loadState(): AppState {
   try {
@@ -59,7 +60,14 @@ export function loadState(): AppState {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (!stored) return initialState()
     const parsed: unknown = JSON.parse(stored)
-    return isAppState(parsed) ? parsed : initialState()
+    if (isAppState(parsed)) return parsed
+    // Phase 1/2 verwendete "vitals"; die alte Form ohne Verlust übernehmen.
+    if (isRecord(parsed) && Array.isArray(parsed.vitals)) {
+      const { vitals, ...rest } = parsed
+      const migrated = { ...rest, vitalHistory: vitals }
+      if (isAppState(migrated)) return migrated
+    }
+    return initialState()
   } catch {
     // Kein Logging sensibler Daten. Bei defekten/gesperrten Speichern neu starten.
     return initialState()

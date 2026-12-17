@@ -66,7 +66,15 @@ function App() {
 
   return (
     <>
-    <main className={`mx-auto flex min-h-dvh max-w-md flex-col gap-7 bg-white px-5 py-8 shadow-sm sm:my-8 sm:min-h-[calc(100dvh-4rem)] sm:rounded-2xl ${screen === 'intake' ? 'pb-28' : ''}`}>
+    <main
+      style={{
+        paddingTop: 'max(2rem, env(safe-area-inset-top))',
+        paddingBottom: screen === 'intake'
+          ? 'max(7rem, env(safe-area-inset-bottom))'
+          : 'max(2rem, env(safe-area-inset-bottom))',
+      }}
+      className="mx-auto flex min-h-dvh max-w-md flex-col gap-7 bg-white px-5 py-8 shadow-sm sm:my-8 sm:min-h-[calc(100dvh-4rem)] sm:rounded-2xl"
+    >
       <header className="flex items-center gap-3">
         <span className="rounded-xl bg-red-700 p-3 text-white" aria-hidden="true"><HeartPulse size={28} /></span>
         <div>

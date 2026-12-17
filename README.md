@@ -1,8 +1,8 @@
 # CabinMed Assist
 
-**Mobile-First-Kommunikationshilfe für Flugbegleiter:innen bei medizinischen Notfällen an Bord.** Die geplante Web-App unterstützt die strukturierte Verständigung mit Patient:innen und die Dokumentation von Angaben und Vitalwerten – auch ohne Internetverbindung.
+**Mobile-First-Kommunikationshilfe für Flugbegleiter:innen bei medizinischen Notfällen an Bord.** Die Web-App unterstützt die strukturierte Verständigung mit Patient:innen und die Dokumentation von Angaben und Vitalwerten – auch ohne Internetverbindung nach dem ersten Laden.
 
-## Geplante Funktionen
+## Funktionen
 
 - **Offline-First:** Nutzung ohne Netz; Eingaben und Verlauf bleiben lokal auf dem Gerät.
 - **Mehrsprachiger SKMEL-Fragebogen:** Deutsch, Englisch und Japanisch (DE / EN / JA) für Patient:innen; Crew-Ansicht auf Deutsch oder Englisch.
@@ -12,22 +12,37 @@
 
 ## Tech-Stack
 
-React · TypeScript · Vite · Tailwind CSS · Lucide Icons (`lucide-react`) · Capacitor (iOS/Android-Export geplant)
+React · TypeScript · Vite · Tailwind CSS · Lucide Icons (`lucide-react`) · Capacitor (Konfiguration vorbereitet; iOS/Android-Export geplant)
 
 ## Projektstatus
 
-**Phase 4 – Übergabe:** Crew- und Patientensprache, der sechsteilige SKMEL-Fragebogen und die Vitalwerte-Historie sind umgesetzt. Die Crew-Übersicht bietet Bearbeitung, Kopieren, PNG-Export, Teilen mit Download-Fallback und einen bestätigten Daten-Reset. Geräte-, Offline- und Freigabe-Tests stehen noch aus; siehe [PLAN.md](PLAN.md).
+**Web-App implementiert, Release noch offen:** Sprachwahl, sechsteiliger SKMEL-Fragebogen, Vitalwerte-Historie und Crew-Übergabe (Kopieren, PNG, Teilen, Reset) sind vorhanden. PWA-Manifest und Capacitor-Vorlage sind eingerichtet. Automatisierte End-to-End-Tests, Tests auf echten Smartphones, native Builds sowie fachliche/rechtliche App-Store-Prüfungen stehen noch aus; siehe [PLAN.md](PLAN.md).
 
 ## Lokal starten
 
 ```bash
-npm install
+npm ci
 npm run dev
 npm run build
+npm run preview
 ```
 
-`npm run dev` startet den Entwicklungsserver. Für einen Offline-Test zunächst `npm run build` und `npm run preview` ausführen, die Seite einmal online öffnen und erst dann die Verbindung trennen: Der Service Worker wird nur im Produktions-Build aktiviert. Patientendaten werden lokal im Browser gespeichert; das Leeren der Browserdaten entfernt sie ebenfalls.
+`npm run dev` startet den Entwicklungsserver. Für einen Offline-Test `npm run build` und `npm run preview` ausführen, die Seite einmal online öffnen und erst dann die Verbindung trennen: Der Service Worker wird nur im Produktions-Build aktiviert. Auf echten Smartphones ist ein HTTPS-Host erforderlich (außer `localhost`); `npm run preview` auf einem anderen Gerät im WLAN ist ohne HTTPS kein gültiger PWA-/Offline-Test. Patientendaten werden lokal im Browser gespeichert; das Leeren der Browserdaten entfernt sie ebenfalls.
+
+## Späterer iOS-/Android-Export
+
+`@capacitor/core` und `@capacitor/cli` sind installiert; `capacitor.config.ts` verweist auf `dist`. **Native Plattformen sind noch nicht angelegt und nicht getestet.** Nach Einrichtung von Xcode (macOS) bzw. Android Studio und den notwendigen Geräte-/Datenschutzprüfungen:
+
+```bash
+npm install @capacitor/ios @capacitor/android
+npm run build
+npx cap add ios
+npx cap add android
+npx cap sync
+```
+
+Danach können die Projekte mit `npx cap open ios` bzw. `npx cap open android` in der jeweiligen Entwicklungsumgebung geöffnet werden. Vor jedem nativen Test die Web-App erneut bauen und synchronisieren.
 
 ## Datenschutz & medizinischer Hinweis
 
-Patientenangaben sollen lokal gespeichert werden; bei gemeinsam genutzten Geräten müssen sie nach der Übergabe bewusst gelöscht werden. **CabinMed Assist dient ausschließlich der Kommunikation und Dokumentation. Die App ersetzt weder eine ärztliche Diagnose noch eine medizinische Behandlung oder bestehende Notfallverfahren.**
+Patientenangaben werden lokal gespeichert; bei gemeinsam genutzten Geräten müssen sie nach der Übergabe bewusst gelöscht werden. Exportierte Bilder und geteilte Dateien liegen außerhalb der App und müssen gesondert geschützt werden. **CabinMed Assist dient ausschließlich der Kommunikation und Dokumentation. Die App ersetzt weder eine ärztliche Diagnose noch eine medizinische Behandlung oder bestehende Notfallverfahren.**

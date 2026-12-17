@@ -1,0 +1,19 @@
+{
+  "name": "CabinMed Assist",
+  "short_name": "CabinMed",
+  "description": "Offline-Kommunikationshilfe für medizinische Notfälle an Bord.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#b91c1c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -10,18 +10,8 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg'],
-      manifest: {
-        name: 'CabinMed Assist',
-        short_name: 'CabinMed',
-        description: 'Offline-Kommunikationshilfe für medizinische Notfälle an Bord.',
-        start_url: './',
-        scope: './',
-        display: 'standalone',
-        background_color: '#f8fafc',
-        theme_color: '#f8fafc',
-        icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
-      },
+      includeAssets: ['icon.svg', 'manifest.json'],
+      manifest: false, // public/manifest.json ist die einzige Manifest-Quelle.
     }),
   ],
   build: {

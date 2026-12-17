@@ -40,8 +40,11 @@ Ziel: eine mobile-first, web-first Kommunikations- und Dokumentationshilfe für 
 
 ## Phase 5: Test & App-Store-Release
 
+- [x] Ein einzelnes PWA-Manifest, mobile Meta-Tags und eine Capacitor-Konfigurationsvorlage (`webDir: 'dist'`) ergänzen; Produktions-Build einschließlich precachtem Manifest prüfen.
 - [ ] Kern-Flow, Übersetzungen, Mehrfachauswahl, Persistenz, Editieren/Löschen und Reset automatisiert sowie manuell testen.
 - [ ] Offline-/Flugmodus-Test auf echten Smartphones durchführen: Erstaufruf online, erneuter Start offline, Neustart und Datenwiederherstellung.
 - [ ] Teilen/Download, Canvas-PNG und Berechtigungen auf unterstützten Browsern und Geräten testen.
-- [ ] `@capacitor/core` und `@capacitor/cli` integrieren, iOS- und Android-Projekte/Builds erstellen und Offline-Verhalten in beiden Apps prüfen.
-- [ ] Datenschutz, medizinischen Disclaimer, App-Store-Anforderungen und Release-Checkliste vor Veröffentlichung abschließen.
+- [x] `@capacitor/core` und `@capacitor/cli` installieren; `capacitor.config.ts` für einen späteren Export vorbereiten und TypeScript-/Vite-Build prüfen.
+- [ ] iOS- und Android-Projekte/Builds erstellen und Offline-Verhalten in beiden Apps prüfen (noch keine nativen Ordner angelegt).
+- [x] Lokale Speicherung, Export-Risiken und medizinischen Disclaimer in der README dokumentieren.
+- [ ] Datenschutz und medizinische Inhalte fachlich/rechtlich prüfen; App-Store-Anforderungen und Release-Checkliste vor Veröffentlichung abschließen.

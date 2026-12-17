@@ -73,9 +73,9 @@ function App() {
           ? 'max(7rem, env(safe-area-inset-bottom))'
           : 'max(2rem, env(safe-area-inset-bottom))',
       }}
-      className="flex min-h-dvh w-full flex-col gap-7 bg-white px-4 sm:px-6 lg:px-10"
+      className="flex min-h-screen min-h-dvh w-full flex-col gap-7 bg-white px-4 sm:px-6 lg:px-10"
     >
-      <header className="flex items-center gap-3">
+      <header className="flex w-full items-center gap-3">
         <span className="rounded-xl bg-red-700 p-3 text-white" aria-hidden="true"><HeartPulse size={28} /></span>
         <div>
           <h1 className="text-xl font-bold tracking-tight">CabinMed Assist</h1>
@@ -94,7 +94,7 @@ function App() {
         />
       )}
       {screen === 'intake' && state.patientLang && (
-        <section aria-labelledby="intake-title" className="space-y-5">
+        <section aria-labelledby="intake-title" className="w-full space-y-5">
           <button
             type="button"
             onClick={() => updateState({ ...state, screen: 'patient-language' })}
@@ -103,7 +103,7 @@ function App() {
             ← {t.ui.back}
           </button>
           <h2 id="intake-title" className="text-2xl font-bold">{t.intake.title}</h2>
-          <div role="tablist" aria-label={t.intake.title} className="grid grid-cols-2 gap-2">
+          <div role="tablist" aria-label={t.intake.title} className="grid w-full grid-cols-2 gap-2">
             {(['skmel', 'vitals'] as const).map((current) => (
               <button
                 key={current}

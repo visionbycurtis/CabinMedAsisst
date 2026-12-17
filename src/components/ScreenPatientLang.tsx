@@ -34,14 +34,14 @@ export function ScreenPatientLang({ crewLang, onBack, onSelect }: Props) {
             onClick={() => {
               if (available) onSelect(code)
             }}
-            className="flex min-h-16 items-center gap-3 rounded-xl border-2 border-slate-200 px-3 text-left enabled:hover:border-red-700 enabled:focus-visible:outline-2 enabled:focus-visible:outline-offset-2 enabled:focus-visible:outline-red-700 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:opacity-60"
+            className="flex min-h-20 min-w-0 flex-col items-start gap-2 rounded-xl border-2 border-slate-200 px-3 py-3 text-left sm:min-h-16 sm:flex-row sm:items-center enabled:hover:border-red-700 enabled:focus-visible:outline-2 enabled:focus-visible:outline-offset-2 enabled:focus-visible:outline-red-700 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:opacity-60"
           >
             <FlagIcon code={code} aria-hidden="true" width={42} height={28} />
             <span className="min-w-0 flex-1 font-semibold">
               {t.patientLanguage.options[code]}{code === 'ja' && ' / Japanese'}
               {!available && <span className="block text-xs font-normal">{t.ui.availableSoon}</span>}
             </span>
-            <span className="text-xs font-semibold uppercase text-slate-600">{code}</span>
+            <span className="text-xs font-semibold uppercase text-slate-600 sm:ml-auto">{code}</span>
           </button>
         ))}
       </div>

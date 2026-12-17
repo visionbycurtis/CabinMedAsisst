@@ -149,7 +149,11 @@ export function CrewModal({ state, language, storageError, onClose, onSaveEntry,
         event.preventDefault()
         onClose()
       }}
-      className="m-auto max-h-[92dvh] w-[95vw] max-w-4xl overflow-y-auto rounded-2xl bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-950/70"
+      style={{
+        paddingTop: 'max(1rem, env(safe-area-inset-top))',
+        paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
+      }}
+      className="m-0 h-dvh max-h-dvh w-screen max-w-none overflow-y-auto rounded-none bg-white p-4 text-slate-900 shadow-xl backdrop:bg-slate-950/70 sm:m-auto sm:h-auto sm:max-h-[92dvh] sm:w-[95vw] sm:max-w-4xl sm:rounded-2xl sm:p-6"
     >
       <header className="flex items-start justify-between gap-3">
         <h2 id="crew-modal-title" className="text-xl font-bold">{t.crewModal.title}</h2>
@@ -158,7 +162,8 @@ export function CrewModal({ state, language, storageError, onClose, onSaveEntry,
         </button>
       </header>
 
-      <div className="mt-4 space-y-2 text-sm">
+      <div className="mt-4 grid min-w-0 gap-6 lg:grid-cols-2">
+      <div className="min-w-0 space-y-2 text-sm">
         {rows.length === 0 && <p className="text-slate-600">{t.crewModal.empty}</p>}
         {rows.slice(0, categoryCount).map(({ label, value }) => (
           <p key={label} className="break-words rounded-lg bg-slate-50 p-3">
@@ -167,7 +172,7 @@ export function CrewModal({ state, language, storageError, onClose, onSaveEntry,
         ))}
       </div>
 
-      <section aria-labelledby="crew-history-title" className="mt-6 space-y-3">
+      <section aria-labelledby="crew-history-title" className="min-w-0 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <h3 id="crew-history-title" className="font-bold">{t.crewModal.vitalHistory}</h3>
           <button type="button" onClick={() => startEdit('new')} className="min-h-11 rounded-lg bg-red-700 px-3 text-sm font-semibold text-white">
@@ -204,6 +209,7 @@ export function CrewModal({ state, language, storageError, onClose, onSaveEntry,
           ))}
         </ol>
       </section>
+      </div>
 
       <footer className="mt-6 grid grid-cols-2 gap-2 border-t border-slate-200 pt-4 text-sm">
         <button type="button" onClick={copyText} className="min-h-12 rounded-lg bg-slate-100 px-2 font-medium">{t.export.copyText}</button>

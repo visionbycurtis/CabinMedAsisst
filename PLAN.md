@@ -1,0 +1,46 @@
+# Entwicklungsplan: CabinMed Assist
+
+Ziel: eine mobile-first, web-first Kommunikations- und Dokumentationshilfe für medizinische Notfälle an Bord. Zuerst entsteht eine offline-fähige Web-App; iOS- und Android-Pakete folgen über Capacitor. Dieser Plan beschreibt die Umsetzung, nicht bereits vorhandene Funktionen.
+
+## Phase 1: Projekt-Setup & Grundgerüst
+
+- [ ] Vite mit React und TypeScript initialisieren; Tailwind CSS und `lucide-react` einrichten.
+- [ ] Mobile-First-Layout, Navigation zwischen Screens und klare Komponenten-/Datenstruktur anlegen.
+- [ ] `vite.config.ts` mit relativem Asset-Pfad und für den späteren Capacitor-Export geeignetem Build-Ordner konfigurieren.
+- [ ] Offline-First-Betrieb umsetzen: App-Shell/Assets nach erstem Laden offline verfügbar machen und Flugmodus-Verhalten testen.
+- [ ] Eingaben und Vitalwerte-Verlauf lokal per `localStorage` speichern; Datenmodell, Wiederherstellung, Validierung und Fehlerfälle bei fehlendem Speicherplatz berücksichtigen.
+- [ ] Datenschutz auf gemeinsam genutzten Geräten beachten: keine Übertragung ohne ausdrückliche Aktion, keine sensiblen Daten in Logs; lokalen Reset vorsehen.
+
+## Phase 2: Spracharchitektur & Flaggen
+
+- [ ] Zentrale Datei `src/data/translations.ts` für `de`, `en` und `ja` anlegen; UI-Texte, SKMEL-Fragen, Antwortoptionen und Crew-Zusammenfassungen konsistent typisieren.
+- [ ] Unvollständige Übersetzungen erkennbar machen und fehlende Texte kontrolliert behandeln.
+- [ ] `src/components/FlagIcons.tsx` mit lokalen Inline-SVGs erstellen; keine externen Bild-URLs oder Netzabhängigkeiten.
+- [ ] Sprachen per ausgeschriebenem Namen und Sprachcode auswählbar machen (Flaggen nur ergänzend, nicht als einziges Kennzeichen).
+
+## Phase 3: Kern-Screens (Flow)
+
+- [ ] **Screen 1 – Crew-Sprache:** `Deutsch` oder `English` auswählen; unmittelbar zu Screen 2 wechseln.
+- [ ] **Screen 2 – Patientensprache:** `en`, `de`, `ja` aktiv anbieten; weitere Sprachen als klar deaktivierte Platzhalter anzeigen.
+- [ ] **Screen 3 – Erfassung:** Tabs für SKMEL-Fragebogen und Vitalwerte anbieten; Eingaben beim Tab- und Sprachwechsel erhalten.
+- [ ] SKMEL-Fragebogen in Patientensprache mit Mehrfachauswahl umsetzen; Antworten eindeutig und sprachunabhängig speichern.
+- [ ] Vitalwerte `BP`, `HR`, `BZ`, `SpO₂`, `T` und Notiz mit Zeitstempel erfassen; Einheiten und Plausibilitäts-/Eingabeprüfung festlegen, Verlauf lokal speichern.
+- [ ] Bedienbarkeit auf kleinen Displays, Tastaturnavigation, Screenreader-Labels und ausreichende Kontraste prüfen.
+
+## Phase 4: Crew-Übersetzung & Export
+
+- [ ] Fixierten roten Floating-Button unten rechts mit Live-Zähler ausgefüllter Angaben einbauen.
+- [ ] Kompaktes Crew-Modal mit `Label: Wert`-Liste in gewählter Crew-Sprache anzeigen; nur ausgefüllte Kategorien aufnehmen.
+- [ ] Vitalwerte-Verlauf im Crew-Modus anzeigen sowie Einträge hinzufügen, bearbeiten und löschen; Änderungen unmittelbar lokal sichern.
+- [ ] Zusammenfassung als Text in die Zwischenablage kopieren; Fehler-/Fallback-Meldung vorsehen.
+- [ ] PNG der Zusammenfassung über HTML5-`<canvas>` erzeugen; Darstellung für lange Texte und mobile Auflösungen prüfen.
+- [ ] PNG über `navigator.share` teilen, sofern Dateifreigabe unterstützt wird (z. B. AirDrop auf geeigneten Geräten); sonst Download-Fallback anbieten.
+- [ ] Eigenen Reset-Bestätigungsdialog implementieren, der klar auf das Löschen aller lokalen Patientendaten und des Verlaufs hinweist.
+
+## Phase 5: Test & App-Store-Release
+
+- [ ] Kern-Flow, Übersetzungen, Mehrfachauswahl, Persistenz, Editieren/Löschen und Reset automatisiert sowie manuell testen.
+- [ ] Offline-/Flugmodus-Test auf echten Smartphones durchführen: Erstaufruf online, erneuter Start offline, Neustart und Datenwiederherstellung.
+- [ ] Teilen/Download, Canvas-PNG und Berechtigungen auf unterstützten Browsern und Geräten testen.
+- [ ] `@capacitor/core` und `@capacitor/cli` integrieren, iOS- und Android-Projekte/Builds erstellen und Offline-Verhalten in beiden Apps prüfen.
+- [ ] Datenschutz, medizinischen Disclaimer, App-Store-Anforderungen und Release-Checkliste vor Veröffentlichung abschließen.

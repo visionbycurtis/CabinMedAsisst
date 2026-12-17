@@ -1,4 +1,4 @@
-import type { Dispatch, FormEvent, SetStateAction } from 'react'
+import { useState, type Dispatch, type FormEvent, type SetStateAction } from 'react'
 import { getTranslation } from '../data/translations'
 import type { PatientLang, VitalEntry } from '../types/medical'
 
@@ -19,6 +19,64 @@ export const emptyVitalDraft = (): VitalDraft => ({
 
 type NumericKey = 'sys' | 'dia' | 'hr' | 'bz' | 'spo2' | 'temperature'
 
+export function draftFromEntry(entry?: VitalEntry): VitalDraft {
+  if (!entry) return emptyVitalDraft()
+  const [sys = '', dia = ''] = entry.bp?.split('/') ?? []
+  return {
+    sys, dia,
+    hr: entry.hr?.toString() ?? '',
+    bz: entry.bz?.toString() ?? '',
+    bzUnit: entry.bzUnit ?? 'mg/dL',
+    spo2: entry.spo2?.toString() ?? '',
+    temperature: entry.temperature?.toString() ?? '',
+    note: entry.note ?? '',
+  }
+}
+
+export function entryFromDraft(
+  draft: VitalDraft,
+  existing?: VitalEntry,
+): { entry: VitalEntry; error?: never } | { entry?: never; error: 'invalidInput' | 'incompleteBp' | 'emptyMeasurement' } {
+  const fields: { key: NumericKey; min: number; max: number; step: number }[] = [
+    { key: 'sys', min: 60, max: 260, step: 1 },
+    { key: 'dia', min: 30, max: 160, step: 1 },
+    { key: 'hr', min: 30, max: 220, step: 1 },
+    { key: 'bz', min: draft.bzUnit === 'mg/dL' ? 20 : 1, max: draft.bzUnit === 'mg/dL' ? 600 : 33.3, step: draft.bzUnit === 'mg/dL' ? 1 : 0.1 },
+    { key: 'spo2', min: 50, max: 100, step: 1 },
+    { key: 'temperature', min: 30, max: 43, step: 0.1 },
+  ]
+  const values = Object.fromEntries(
+    fields.map(({ key }) => [key, draft[key].trim() === '' ? undefined : Number(draft[key])]),
+  ) as Record<NumericKey, number | undefined>
+
+  if (fields.some(({ key, min, max, step }) => {
+    const value = values[key]
+    return value !== undefined && (
+      !Number.isFinite(value) || value < min || value > max ||
+      Math.abs(value / step - Math.round(value / step)) > 1e-8
+    )
+  }) || (values.sys !== undefined && values.dia !== undefined && values.sys <= values.dia) || draft.note.length > 500) {
+    return { error: 'invalidInput' }
+  }
+  if ((values.sys === undefined) !== (values.dia === undefined)) return { error: 'incompleteBp' }
+  if (Object.values(values).every((value) => value === undefined) && !draft.note.trim()) {
+    return { error: 'emptyMeasurement' }
+  }
+
+  return {
+    entry: {
+      id: existing?.id ?? crypto.randomUUID(),
+      timestamp: existing?.timestamp ?? new Date().toISOString(),
+      ...(values.sys !== undefined && values.dia !== undefined && { bp: `${values.sys}/${values.dia}` }),
+      ...(values.hr !== undefined && { hr: values.hr }),
+      ...(values.bz !== undefined && { bz: values.bz, bzUnit: draft.bzUnit }),
+      ...(values.spo2 !== undefined && { spo2: values.spo2 }),
+      ...(values.temperature !== undefined && { temperature: values.temperature }),
+      ...(draft.note.trim() && { note: draft.note.trim() }),
+    },
+  }
+}
+
 interface Props {
   language: PatientLang
   draft: VitalDraft
@@ -30,6 +88,7 @@ interface Props {
 
 export function ScreenVitals({ language, draft, setDraft, history, onAdd, onDelete }: Props) {
   const t = getTranslation(language)
+  const [formError, setFormError] = useState('')
   const [glucoseMin, glucoseMax] = draft.bzUnit === 'mg/dL' ? [20, 600] : [1, 33.3]
   const fields: { key: NumericKey; label: string; min: number; max: number; step: string; presets: string[] }[] = [
     { key: 'sys', label: t.vitals.systolic, min: 60, max: 260, step: '1', presets: ['120', '140'] },
@@ -46,42 +105,14 @@ export function ScreenVitals({ language, draft, setDraft, history, onAdd, onDele
 
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const values = Object.fromEntries(
-      fields.map(({ key }) => [key, draft[key].trim() === '' ? undefined : Number(draft[key])]),
-    ) as Record<NumericKey, number | undefined>
-
-    if (fields.some(({ key, min, max, step }) => {
-      const value = values[key]
-      return value !== undefined && (
-        !Number.isFinite(value) ||
-        value < min ||
-        value > max ||
-        (step === '1' ? !Number.isInteger(value) : Math.abs(value * 10 - Math.round(value * 10)) > 1e-8)
-      )
-    }) || (values.sys !== undefined && values.dia !== undefined && values.sys <= values.dia)) {
-      window.alert(t.vitals.invalidInput)
+    const result = entryFromDraft(draft)
+    if (result.error) {
+      setFormError(t.vitals[result.error])
       return
     }
-    if ((values.sys === undefined) !== (values.dia === undefined)) {
-      window.alert(t.vitals.incompleteBp)
-      return
-    }
-    if (Object.values(values).every((value) => value === undefined) && !draft.note.trim()) {
-      window.alert(t.vitals.emptyMeasurement)
-      return
-    }
-
-    onAdd({
-      id: crypto.randomUUID(),
-      timestamp: new Date().toISOString(),
-      ...(values.sys !== undefined && values.dia !== undefined && { bp: `${values.sys}/${values.dia}` }),
-      ...(values.hr !== undefined && { hr: values.hr }),
-      ...(values.bz !== undefined && { bz: values.bz, bzUnit: draft.bzUnit }),
-      ...(values.spo2 !== undefined && { spo2: values.spo2 }),
-      ...(values.temperature !== undefined && { temperature: values.temperature }),
-      ...(draft.note.trim() && { note: draft.note.trim() }),
-    })
+    onAdd(result.entry)
     setDraft(emptyVitalDraft())
+    setFormError('')
   }
 
   const sortedHistory = [...history].sort((a, b) => b.timestamp.localeCompare(a.timestamp))
@@ -148,6 +179,7 @@ export function ScreenVitals({ language, draft, setDraft, history, onAdd, onDele
           onChange={(event) => setDraft((current) => ({ ...current, note: event.target.value }))}
           className="w-full rounded-lg border border-slate-400 p-3"
         />
+        {formError && <p role="alert" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-950">{formError}</p>}
         <button type="submit" className="min-h-14 w-full rounded-xl bg-red-700 px-4 font-semibold text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
           {t.vitals.saveMeasurement}
         </button>
@@ -166,9 +198,7 @@ export function ScreenVitals({ language, draft, setDraft, history, onAdd, onDele
                 <button
                   type="button"
                   aria-label={t.vitals.deleteMeasurement}
-                  onClick={() => {
-                    if (window.confirm(t.vitals.deleteConfirm)) onDelete(entry.id)
-                  }}
+                  onClick={() => onDelete(entry.id)}
                   className="min-h-11 shrink-0 rounded-lg px-2 text-sm font-medium text-red-700 underline"
                 >
                   {t.crewModal.delete}

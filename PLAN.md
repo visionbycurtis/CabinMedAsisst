@@ -30,13 +30,13 @@ Ziel: eine mobile-first, web-first Kommunikations- und Dokumentationshilfe für 
 
 ## Phase 4: Crew-Übersetzung & Export
 
-- [ ] Fixierten roten Floating-Button unten rechts mit Live-Zähler ausgefüllter Angaben einbauen.
-- [ ] Kompaktes Crew-Modal mit `Label: Wert`-Liste in gewählter Crew-Sprache anzeigen; nur ausgefüllte Kategorien aufnehmen.
-- [ ] Vitalwerte-Verlauf im Crew-Modus anzeigen sowie Einträge hinzufügen, bearbeiten und löschen; Änderungen unmittelbar lokal sichern.
-- [ ] Zusammenfassung als Text in die Zwischenablage kopieren; Fehler-/Fallback-Meldung vorsehen.
-- [ ] PNG der Zusammenfassung über HTML5-`<canvas>` erzeugen; Darstellung für lange Texte und mobile Auflösungen prüfen.
-- [ ] PNG über `navigator.share` teilen, sofern Dateifreigabe unterstützt wird (z. B. AirDrop auf geeigneten Geräten); sonst Download-Fallback anbieten.
-- [ ] Eigenen Reset-Bestätigungsdialog implementieren, der klar auf das Löschen aller lokalen Patientendaten und des Verlaufs hinweist.
+- [x] Fixierten roten Floating-Button unten rechts mit Live-Zähler (Antworten + gespeicherte Messungen) einbauen.
+- [x] Kompaktes Crew-Modal mit `Label: Wert`-Liste in gewählter Crew-Sprache anzeigen; nur ausgefüllte Kategorien aufnehmen.
+- [x] Vitalwerte-Verlauf im Crew-Modus anzeigen sowie Einträge hinzufügen, inline bearbeiten und löschen; Änderungen unmittelbar lokal sichern.
+- [x] Zusammenfassung als Text in die Zwischenablage kopieren; manuellen Kopier-Fallback anbieten.
+- [x] PNG der Zusammenfassung über HTML5-`<canvas>` als High-DPI-Grafik erzeugen; Zeilen umbrechen und übergroße Canvas-Allokationen abfangen.
+- [x] PNG über `navigator.share` teilen, sofern Dateifreigabe unterstützt wird (z. B. AirDrop auf geeigneten Geräten); sonst Download-Fallback anbieten (Gerätetests folgen in Phase 5).
+- [x] Eigenen Reset-Bestätigungsdialog implementieren, der klar auf das Löschen aller lokalen Patientendaten und des Verlaufs hinweist.
 
 ## Phase 5: Test & App-Store-Release
 

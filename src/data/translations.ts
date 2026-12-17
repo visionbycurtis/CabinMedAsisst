@@ -105,6 +105,8 @@ export interface Translation {
     edit: string
     delete: string
     close: string
+    saveChanges: string
+    editMeasurement: string
   }
   export: {
     copyText: string
@@ -115,6 +117,8 @@ export interface Translation {
     download: string
     shareUnavailable: string
     exportFailed: string
+    shareCancelled: string
+    copyManually: string
   }
   reset: {
     button: string
@@ -241,15 +245,17 @@ export const translations = {
     crewModal: {
       open: 'Crew-Übersicht öffnen', title: 'Übersicht für die Crew',
       empty: 'Noch keine Angaben erfasst.', answers: 'Antworten',
-      vitalHistory: 'Vitalwerte-Verlauf', add: 'Hinzufügen',
+      vitalHistory: 'Vitalwerte-Verlauf', add: '+ Messung',
       edit: 'Bearbeiten', delete: 'Löschen', close: 'Schließen',
+      saveChanges: 'Änderungen speichern', editMeasurement: 'Messung bearbeiten',
     },
     export: {
       copyText: 'Text kopieren', copied: 'Text kopiert',
-      copyFailed: 'Kopieren nicht möglich', savePng: 'Als PNG speichern',
+      copyFailed: 'Kopieren nicht möglich', savePng: 'Als Bild speichern (PNG)',
       share: 'Teilen / AirDrop', download: 'Datei herunterladen',
       shareUnavailable: 'Teilen nicht verfügbar – Datei herunterladen',
-      exportFailed: 'Export nicht möglich',
+      exportFailed: 'Export nicht möglich', shareCancelled: 'Teilen abgebrochen',
+      copyManually: 'Text zum manuellen Kopieren:',
     },
     reset: {
       button: 'Lokale Daten löschen', title: 'Alle Angaben löschen?',
@@ -372,15 +378,17 @@ export const translations = {
     crewModal: {
       open: 'Open crew summary', title: 'Crew summary',
       empty: 'No information recorded yet.', answers: 'Answers',
-      vitalHistory: 'Vital signs history', add: 'Add',
+      vitalHistory: 'Vital signs history', add: '+ Measurement',
       edit: 'Edit', delete: 'Delete', close: 'Close',
+      saveChanges: 'Save changes', editMeasurement: 'Edit measurement',
     },
     export: {
       copyText: 'Copy text', copied: 'Text copied',
-      copyFailed: 'Unable to copy', savePng: 'Save as PNG',
+      copyFailed: 'Unable to copy', savePng: 'Save image (PNG)',
       share: 'Share / AirDrop', download: 'Download file',
       shareUnavailable: 'Sharing unavailable – download the file instead',
-      exportFailed: 'Unable to export',
+      exportFailed: 'Unable to export', shareCancelled: 'Sharing cancelled',
+      copyManually: 'Select and copy the text:',
     },
     reset: {
       button: 'Delete local data', title: 'Delete all information?',
@@ -503,15 +511,17 @@ export const translations = {
     crewModal: {
       open: '乗務員向けの一覧を開く', title: '乗務員向けの一覧',
       empty: '記録された情報はありません。', answers: '回答',
-      vitalHistory: 'バイタルサインの履歴', add: '追加',
+      vitalHistory: 'バイタルサインの履歴', add: '+ 測定値',
       edit: '編集', delete: '削除', close: '閉じる',
+      saveChanges: '変更を保存', editMeasurement: '測定値を編集',
     },
     export: {
       copyText: 'テキストをコピー', copied: 'コピーしました',
-      copyFailed: 'コピーできません', savePng: 'PNGで保存',
+      copyFailed: 'コピーできません', savePng: '画像として保存 (PNG)',
       share: '共有 / AirDrop', download: 'ファイルをダウンロード',
       shareUnavailable: '共有できません。ファイルをダウンロードしてください',
-      exportFailed: '書き出しできません',
+      exportFailed: '書き出しできません', shareCancelled: '共有を中止しました',
+      copyManually: 'テキストを選択してコピー:',
     },
     reset: {
       button: '端末内のデータを削除', title: 'すべての情報を削除しますか？',

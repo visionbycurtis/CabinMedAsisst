@@ -16,7 +16,7 @@ React · TypeScript · Vite · Tailwind CSS · Lucide Icons (`lucide-react`) · 
 
 ## Projektstatus
 
-**Phase 3 – Erfassung:** Crew- und Patientensprache sind auswählbar. Der sechsteilige SKMEL-Fragebogen und die Vitalwerte-Historie mit Messwert-Presets, Eingabeprüfung und lokalem Speichern sind umgesetzt. Crew-Übersicht und Export folgen in Phase 4; der Flugmodus-Test auf echten Geräten steht noch aus. Die Umsetzungsschritte stehen in [PLAN.md](PLAN.md).
+**Phase 4 – Übergabe:** Crew- und Patientensprache, der sechsteilige SKMEL-Fragebogen und die Vitalwerte-Historie sind umgesetzt. Die Crew-Übersicht bietet Bearbeitung, Kopieren, PNG-Export, Teilen mit Download-Fallback und einen bestätigten Daten-Reset. Geräte-, Offline- und Freigabe-Tests stehen noch aus; siehe [PLAN.md](PLAN.md).
 
 ## Lokal starten
 

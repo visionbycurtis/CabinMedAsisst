@@ -16,7 +16,7 @@ React · TypeScript · Vite · Tailwind CSS · Lucide Icons (`lucide-react`) · 
 
 ## Projektstatus
 
-**Phase 1 – Grundgerüst:** Vite/React, Mobile-First-Einstieg, lokale Zustandsablage und eine Offline-App-Shell sind eingerichtet. Sprachen, medizinische Eingaben und Export folgen in späteren Phasen; der Flugmodus-Test auf echten Geräten steht noch aus. Die Umsetzungsschritte stehen in [PLAN.md](PLAN.md).
+**Phase 2 – Sprachgrundlage:** Vite/React, Mobile-First-Einstieg, lokale Zustandsablage und eine Offline-App-Shell sind eingerichtet. Crew- und Patientensprache sind auswählbar; die Übersetzungen für den Fragebogen liegen vor. Medizinische Eingaben, Crew-Übersicht und Export folgen in späteren Phasen; der Flugmodus-Test auf echten Geräten steht noch aus. Die Umsetzungsschritte stehen in [PLAN.md](PLAN.md).
 
 ## Lokal starten
 

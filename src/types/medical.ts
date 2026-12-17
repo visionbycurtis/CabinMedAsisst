@@ -1,8 +1,8 @@
 export type CrewLang = 'de' | 'en'
 export type PatientLang = 'en' | 'de' | 'ja'
 
-// Sprachunabhängige Schlüssel; sichtbare Fragen/Antworten folgen in Phase 2.
-export type SkmelCategory = 's' | 'k' | 'm' | 'e' | 'l'
+// Sprachunabhängige Schlüssel für SKAMEL; bestehende gespeicherte IDs bleiben gültig.
+export type SkmelCategory = 's' | 'k' | 'a' | 'm' | 'e' | 'l'
 
 export interface SkmelSelection {
   category: SkmelCategory

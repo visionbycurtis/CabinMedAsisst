@@ -2,7 +2,7 @@ import type { AppScreen, AppState, CrewLang, PatientLang, SkmelCategory, SkmelSe
 
 const STORAGE_KEY = 'cabinmed-assist:state:v1'
 const screens: AppScreen[] = ['crew-language', 'patient-language', 'intake']
-const categories: SkmelCategory[] = ['s', 'k', 'm', 'e', 'l']
+const categories: SkmelCategory[] = ['s', 'k', 'a', 'm', 'e', 'l']
 
 export const initialState = (): AppState => ({
   version: 1,

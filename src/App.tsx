@@ -1,17 +1,19 @@
 import { useState } from 'react'
 import { HeartPulse } from 'lucide-react'
-import type { AppScreen, AppState } from './types/medical'
+import { FlagIcon } from './components/FlagIcons'
+import { getTranslation, LANGUAGE_CHOICES } from './data/translations'
+import type { AppScreen, AppState, CrewLang } from './types/medical'
 import { initialState, loadState, resetState, saveState } from './utils/storage'
-
-const steps: { id: AppScreen; label: string }[] = [
-  { id: 'crew-language', label: 'Crew' },
-  { id: 'patient-language', label: 'Patient:in' },
-  { id: 'intake', label: 'Erfassung' },
-]
 
 function App() {
   const [state, setState] = useState<AppState>(loadState)
   const [storageError, setStorageError] = useState('')
+  const t = getTranslation(state.crewLang ?? 'de')
+  const steps: { id: AppScreen; label: string }[] = [
+    { id: 'crew-language', label: t.ui.crewStep },
+    { id: 'patient-language', label: t.ui.patientStep },
+    { id: 'intake', label: t.ui.intakeStep },
+  ]
 
   function updateState(next: AppState) {
     const result = saveState(next)
@@ -19,19 +21,19 @@ function App() {
     setStorageError(result.ok
       ? ''
       : result.reason === 'quota'
-        ? 'Gerätespeicher voll: Änderungen sind nur bis zum Schließen der App verfügbar.'
-        : 'Lokales Speichern nicht verfügbar: Änderungen sind nur bis zum Schließen der App verfügbar.')
+        ? t.ui.storageFull
+        : t.ui.storageUnavailable)
   }
 
   function clearData() {
     // Ein eigener Bestätigungsdialog folgt in Phase 4; bis dahin kein stiller Reset.
-    if (!window.confirm('Alle lokal gespeicherten Angaben und Vitalwerte wirklich löschen?')) return
+    if (!window.confirm(t.reset.message)) return
     const result = resetState()
     if (result.ok) {
       setState(initialState())
       setStorageError('')
     } else {
-      setStorageError('Löschen ist nicht möglich. Bitte den lokalen Gerätespeicher prüfen.')
+      setStorageError(t.ui.resetFailed)
     }
   }
 
@@ -41,11 +43,11 @@ function App() {
         <span className="rounded-xl bg-red-700 p-3 text-white" aria-hidden="true"><HeartPulse size={28} /></span>
         <div>
           <h1 className="text-xl font-bold tracking-tight">CabinMed Assist</h1>
-          <p className="text-sm text-slate-600">Kommunikationshilfe an Bord</p>
+          <p className="text-sm text-slate-600">{t.ui.appSubtitle}</p>
         </div>
       </header>
 
-      <nav aria-label="Projekt-Navigation" className="flex gap-2">
+      <nav aria-label={t.ui.navigation} className="flex gap-2">
         {steps.map(({ id, label }) => (
           <button
             key={id}
@@ -60,21 +62,67 @@ function App() {
       </nav>
 
       <section className="rounded-xl border border-slate-200 p-5" aria-labelledby="section-title">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-red-700">Phase 1 · Grundgerüst</p>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-red-700">{t.ui.phaseLabel}</p>
         <h2 id="section-title" className="text-lg font-semibold">
-          {state.screen === 'crew-language' ? 'Crew-Sprache' : state.screen === 'patient-language' ? 'Patientensprache' : 'Erfassung'}
+          {state.screen === 'crew-language'
+            ? t.crewLanguage.title
+            : state.screen === 'patient-language'
+              ? t.patientLanguage.title
+              : t.intake.title}
         </h2>
-        <p className="mt-3 text-sm leading-6 text-slate-600">
-          Die Navigation und lokale Datenspeicherung sind vorbereitet. Sprachauswahl und medizinische Eingaben folgen in den nächsten Phasen.
-        </p>
+        {state.screen === 'crew-language' && (
+          <>
+            <p className="mt-2 text-sm text-slate-600">{t.crewLanguage.prompt}</p>
+            <div className="mt-4 grid gap-2">
+              {(['de', 'en'] as const).map((code: CrewLang) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => updateState({ ...state, crewLang: code, screen: 'patient-language' })}
+                  className="flex min-h-14 items-center gap-3 rounded-lg border border-slate-200 px-3 text-left hover:border-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+                >
+                  <FlagIcon code={code} aria-hidden="true" />
+                  <span className="font-medium">{t.crewLanguage.options[code]}</span>
+                  <span className="ml-auto text-xs font-semibold uppercase text-slate-500">{code}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {state.screen === 'patient-language' && (
+          <>
+            <p className="mt-2 text-sm text-slate-600">{t.patientLanguage.prompt}</p>
+            <div className="mt-4 grid gap-2">
+              {LANGUAGE_CHOICES.map(({ code, available }) => (
+                <button
+                  key={code}
+                  type="button"
+                  disabled={!available}
+                  onClick={() => {
+                    if (available) updateState({ ...state, patientLang: code, screen: 'intake' })
+                  }}
+                  className="flex min-h-14 items-center gap-3 rounded-lg border border-slate-200 px-3 text-left enabled:hover:border-red-700 enabled:focus-visible:outline-2 enabled:focus-visible:outline-offset-2 enabled:focus-visible:outline-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <FlagIcon code={code} aria-hidden="true" />
+                  <span className="font-medium">{t.patientLanguage.options[code]}</span>
+                  <span className="ml-auto text-xs font-semibold uppercase text-slate-500">{code}</span>
+                  {!available && <span className="text-xs text-slate-600">{t.ui.availableSoon}</span>}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {state.screen === 'intake' && (
+          <p className="mt-3 text-sm leading-6 text-slate-600">{t.ui.placeholder}</p>
+        )}
       </section>
 
       {storageError && <p role="alert" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-950">{storageError}</p>}
 
       <footer className="mt-auto space-y-3 text-xs leading-5 text-slate-600">
-        <p>Nur Kommunikations- und Dokumentationshilfe – kein Ersatz für ärztliche Diagnose oder Notfallverfahren.</p>
+        <p>{t.ui.disclaimer}</p>
         <button type="button" onClick={clearData} className="min-h-11 rounded-lg px-2 text-sm font-medium text-red-700 underline underline-offset-2">
-          Lokale Daten löschen
+          {t.reset.button}
         </button>
       </footer>
     </main>

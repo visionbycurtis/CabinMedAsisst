@@ -14,10 +14,10 @@ Ziel: eine mobile-first, web-first Kommunikations- und Dokumentationshilfe für 
 
 ## Phase 2: Spracharchitektur & Flaggen
 
-- [ ] Zentrale Datei `src/data/translations.ts` für `de`, `en` und `ja` anlegen; UI-Texte, SKMEL-Fragen, Antwortoptionen und Crew-Zusammenfassungen konsistent typisieren.
-- [ ] Unvollständige Übersetzungen erkennbar machen und fehlende Texte kontrolliert behandeln.
-- [ ] `src/components/FlagIcons.tsx` mit lokalen Inline-SVGs erstellen; keine externen Bild-URLs oder Netzabhängigkeiten.
-- [ ] Sprachen per ausgeschriebenem Namen und Sprachcode auswählbar machen (Flaggen nur ergänzend, nicht als einziges Kennzeichen).
+- [x] Zentrale Datei `src/data/translations.ts` für `de`, `en` und `ja` anlegen; UI-Texte, sechs SKMEL-Fragenblöcke, Antwortoptionen und Crew-Zusammenfassungen konsistent typisieren.
+- [x] Unvollständige Übersetzungen beim TypeScript-Build erkennbar machen; unbekannte Sprachcodes kontrolliert auf Englisch und unbekannte Antwort-IDs auf einen lokalisierten Hinweis zurückführen.
+- [x] `src/components/FlagIcons.tsx` mit lokalen Inline-SVGs erstellen; keine externen Bild-URLs oder Netzabhängigkeiten.
+- [x] Sprachen per ausgeschriebenem Namen und Sprachcode auswählbar machen (Flaggen nur ergänzend, nicht als einziges Kennzeichen).
 
 ## Phase 3: Kern-Screens (Flow)
 

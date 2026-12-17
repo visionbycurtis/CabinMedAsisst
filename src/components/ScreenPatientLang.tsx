@@ -25,7 +25,7 @@ export function ScreenPatientLang({ crewLang, onBack, onSelect }: Props) {
         <h2 id="patient-title" className="text-2xl font-bold">{t.patientLanguage.title}</h2>
         <p className="mt-2 text-slate-600">{t.patientLanguage.prompt}</p>
       </div>
-      <div className="grid gap-3">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {LANGUAGE_CHOICES.map(({ code, available }) => (
           <button
             key={code}

@@ -149,7 +149,7 @@ export function CrewModal({ state, language, storageError, onClose, onSaveEntry,
         event.preventDefault()
         onClose()
       }}
-      className="m-auto max-h-[92dvh] w-[calc(100%-1rem)] max-w-md overflow-y-auto rounded-2xl bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-950/70"
+      className="m-auto max-h-[92dvh] w-[95vw] max-w-4xl overflow-y-auto rounded-2xl bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-950/70"
     >
       <header className="flex items-start justify-between gap-3">
         <h2 id="crew-modal-title" className="text-xl font-bold">{t.crewModal.title}</h2>

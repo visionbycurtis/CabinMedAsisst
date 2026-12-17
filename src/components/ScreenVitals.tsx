@@ -118,7 +118,7 @@ export function ScreenVitals({ language, draft, setDraft, history, onAdd, onDele
   const sortedHistory = [...history].sort((a, b) => b.timestamp.localeCompare(a.timestamp))
 
   return (
-    <div className="space-y-7">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <form onSubmit={save} noValidate className="space-y-5">
         <h3 className="text-lg font-bold">{t.vitals.bp} <span className="text-sm font-normal text-slate-600">({t.vitals.units.bp})</span></h3>
         <div className="grid grid-cols-2 gap-3">

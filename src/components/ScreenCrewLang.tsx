@@ -15,7 +15,7 @@ export function ScreenCrewLang({ onSelect }: Props) {
         <h2 id="crew-title" className="text-2xl font-bold">{t.crewLanguage.title}</h2>
         <p className="mt-2 text-slate-600">{t.crewLanguage.prompt}</p>
       </div>
-      <div className="grid gap-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-6">
         {(['de', 'en'] as const).map((code) => (
           <button
             key={code}

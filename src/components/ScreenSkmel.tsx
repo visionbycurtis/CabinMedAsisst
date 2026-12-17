@@ -40,7 +40,7 @@ export function ScreenSkmel({ language, selections, onChange }: Props) {
         <section key={category} aria-labelledby={`category-${category}`} className="rounded-xl border border-slate-200 p-4">
           <h3 id={`category-${category}`} className="text-lg font-bold">{t.skmel[category].label}</h3>
           <p className="mt-1 text-sm text-slate-700">{t.skmel[category].question}</p>
-          <div className="mt-4 grid gap-2">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {SKMEL_OPTION_IDS[category].map((id) => {
               const selected = selections.some((item) => item.category === category && item.optionIds.includes(id))
               return (

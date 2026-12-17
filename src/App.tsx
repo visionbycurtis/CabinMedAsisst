@@ -73,7 +73,7 @@ function App() {
           ? 'max(7rem, env(safe-area-inset-bottom))'
           : 'max(2rem, env(safe-area-inset-bottom))',
       }}
-      className="mx-auto flex min-h-dvh max-w-md flex-col gap-7 bg-white px-5 py-8 shadow-sm sm:my-8 sm:min-h-[calc(100dvh-4rem)] sm:rounded-2xl"
+      className="flex min-h-dvh w-full flex-col gap-7 bg-white px-4 sm:px-6 lg:px-10"
     >
       <header className="flex items-center gap-3">
         <span className="rounded-xl bg-red-700 p-3 text-white" aria-hidden="true"><HeartPulse size={28} /></span>
@@ -153,8 +153,7 @@ function App() {
         type="button"
         onClick={() => setCrewModalOpen(true)}
         aria-label={`${crewT.crewModal.open}: ${handoverCount}`}
-        style={{ right: 'max(1rem, calc((100vw - 28rem) / 2 + 1rem))', bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
-        className="fixed z-10 flex min-h-16 min-w-16 items-center justify-center gap-1 rounded-full bg-red-700 px-4 font-bold text-white shadow-xl hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+        className="fixed bottom-6 right-6 z-10 flex min-h-16 min-w-16 items-center justify-center gap-1 rounded-full bg-red-700 px-4 font-bold text-white shadow-xl hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
       >
         <ClipboardList size={23} aria-hidden="true" />
         <span aria-hidden="true">{handoverCount}</span>

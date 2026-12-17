@@ -1,20 +1,23 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { AlertTriangle } from 'lucide-react'
 import { getTranslation } from '../data/translations'
-import type { AppState, CrewLang, VitalEntry } from '../types/medical'
-import { createHandoverRows, createHandoverText, createVitalRows, downloadHandoverImage, renderHandoverPng, shareHandoverImage } from '../utils/exportHandover'
+import type { AppState, CrewLang, FlightInfo, VitalEntry } from '../types/medical'
+import { createHandoverRows, createHandoverSummaryRows, createHandoverText, createVitalRows, downloadHandoverImage, renderHandoverPng, shareHandoverImage } from '../utils/exportHandover'
+import { getVitalWarnings, worstSeverity } from '../utils/vitalWarnings'
 import { draftFromEntry, emptyVitalDraft, entryFromDraft, type VitalDraft } from './ScreenVitals'
 
 interface Props {
   state: AppState
   language: CrewLang
   storageError: string
+  onChangeFlight: (info: FlightInfo) => void
   onClose: () => void
   onSaveEntry: (entry: VitalEntry) => void
   onRequestDelete: (id: string) => void
   onRequestReset: () => void
 }
 
-export function CrewModal({ state, language, storageError, onClose, onSaveEntry, onRequestDelete, onRequestReset }: Props) {
+export function CrewModal({ state, language, storageError, onChangeFlight, onClose, onSaveEntry, onRequestDelete, onRequestReset }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const t = getTranslation(language)
   const [editing, setEditing] = useState<VitalEntry | 'new' | null>(null)
@@ -23,7 +26,7 @@ export function CrewModal({ state, language, storageError, onClose, onSaveEntry,
   const [status, setStatus] = useState('')
   const [manualCopy, setManualCopy] = useState(false)
   const rows = createHandoverRows(state, language)
-  const categoryCount = state.skmelSelections.filter((selection) => selection.optionIds.length > 0).length
+  const summaryRows = createHandoverSummaryRows(state, language)
   const history = [...state.vitalHistory].sort((a, b) => b.timestamp.localeCompare(a.timestamp))
 
   useEffect(() => {
@@ -163,9 +166,45 @@ export function CrewModal({ state, language, storageError, onClose, onSaveEntry,
       </header>
 
       <div className="mt-4 grid min-w-0 gap-6 lg:grid-cols-2">
-      <div className="min-w-0 space-y-2 text-sm">
+      <div className="min-w-0 space-y-3 text-sm">
+        <section aria-labelledby="flight-title" className="rounded-xl border border-slate-200 p-3">
+          <h3 id="flight-title" className="font-bold">{t.flight.title}</h3>
+          <p className="mt-1 text-slate-600">{t.flight.optional}</p>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {([
+              ['flightNumber', t.flight.flightNumber, 20],
+              ['seat', t.flight.seat, 10],
+              ['age', t.flight.age, 3],
+            ] as const).map(([field, label, maxLength]) => (
+              <label key={field} className="space-y-1">
+                <span>{label}</span>
+                <input
+                  type="text"
+                  inputMode={field === 'age' ? 'numeric' : 'text'}
+                  maxLength={maxLength}
+                  value={state.flightInfo[field]}
+                  onChange={(event) => onChangeFlight({ ...state.flightInfo, [field]: event.target.value })}
+                  className={inputClass}
+                />
+              </label>
+            ))}
+            <label className="space-y-1">
+              <span>{t.flight.sex}</span>
+              <select
+                value={state.flightInfo.sex}
+                onChange={(event) => onChangeFlight({ ...state.flightInfo, sex: event.target.value })}
+                className={inputClass}
+              >
+                <option value="">—</option>
+                {(['m', 'f', 'd'] as const).map((value) => (
+                  <option key={value} value={value}>{t.flight.sexOptions[value]}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </section>
         {rows.length === 0 && <p className="text-slate-600">{t.crewModal.empty}</p>}
-        {rows.slice(0, categoryCount).map(({ label, value }) => (
+        {summaryRows.map(({ label, value }) => (
           <p key={label} className="break-words rounded-lg bg-slate-50 p-3">
             <strong>{label}:</strong> {value}
           </p>
@@ -183,13 +222,21 @@ export function CrewModal({ state, language, storageError, onClose, onSaveEntry,
         {editing === 'new' && entryForm()}
 
         <ol className="space-y-3">
-          {history.map((entry) => (
-            <li key={entry.id} className="rounded-xl border border-slate-200 p-3 text-sm">
+          {history.map((entry) => {
+            const severity = worstSeverity(entry, language)
+            return (
+            <li key={entry.id} className={`rounded-xl border p-3 text-sm ${severity === 'critical' ? 'border-red-300 bg-red-50' : severity === 'warning' ? 'border-orange-300 bg-orange-50' : 'border-slate-200'}`}>
               <p className="font-semibold">
                 {t.vitals.timestamp}: {new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(entry.timestamp))}
               </p>
               {createVitalRows(entry, language).map(({ label, value }) => (
                 <p key={label} className="mt-1 break-words"><strong>{label}:</strong> {value}</p>
+              ))}
+              {getVitalWarnings(entry, language).map((warning) => (
+                <p key={warning.label} className={`mt-2 flex items-center gap-2 font-semibold ${warning.severity === 'critical' ? 'text-red-700' : 'text-orange-700'}`}>
+                  <AlertTriangle size={16} aria-hidden="true" />
+                  {warning.label}: {warning.message}
+                </p>
               ))}
               <div className="mt-2 flex gap-2">
                 <button type="button" onClick={() => startEdit(entry)} className="min-h-11 rounded-lg px-2 font-medium text-red-700 underline">{t.crewModal.edit}</button>
@@ -206,7 +253,8 @@ export function CrewModal({ state, language, storageError, onClose, onSaveEntry,
               </div>
               {editing !== 'new' && editing?.id === entry.id && entryForm()}
             </li>
-          ))}
+            )
+          })}
         </ol>
       </section>
       </div>

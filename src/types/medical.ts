@@ -1,5 +1,6 @@
 export type CrewLang = 'de' | 'en'
-export type PatientLang = 'en' | 'de' | 'ja'
+export type PatientLang = 'en' | 'de' | 'ja' | 'es'
+export type Theme = 'light' | 'dark'
 
 // Sprachunabhängige Schlüssel für SKAMEL; bestehende gespeicherte IDs bleiben gültig.
 export type SkmelCategory = 's' | 'k' | 'a' | 'm' | 'e' | 'l'
@@ -21,6 +22,58 @@ export interface VitalEntry {
   note?: string
 }
 
+// Körperregionen für das Schmerz-Schema (sprachunabhängige IDs).
+export type BodyRegion =
+  | 'head'
+  | 'chest'
+  | 'abdomen'
+  | 'back'
+  | 'leftArm'
+  | 'rightArm'
+  | 'leftLeg'
+  | 'rightLeg'
+
+export const BODY_REGIONS: readonly BodyRegion[] = [
+  'head',
+  'chest',
+  'abdomen',
+  'back',
+  'leftArm',
+  'rightArm',
+  'leftLeg',
+  'rightLeg',
+]
+
+export interface PainState {
+  level: number | null // 0–10
+  regions: BodyRegion[]
+}
+
+export type QuickCheckAnswer = 'yes' | 'no' | 'unclear'
+
+export const QUICK_CHECK_IDS = [
+  'freeBreathing',
+  'chestPressure',
+  'aloneOnBoard',
+  'needDoctor',
+  'betterOrWorse',
+] as const
+
+export type QuickCheckId = (typeof QUICK_CHECK_IDS)[number]
+
+export interface QuickCheckEntry {
+  id: QuickCheckId
+  answer: QuickCheckAnswer
+  timestamp: string // ISO 8601
+}
+
+export interface FlightInfo {
+  flightNumber: string
+  seat: string
+  age: string
+  sex: string // '' | 'm' | 'f' | 'd'
+}
+
 export type AppScreen = 'crew-language' | 'patient-language' | 'intake'
 
 export interface AppState {
@@ -30,4 +83,8 @@ export interface AppState {
   patientLang: PatientLang | null
   skmelSelections: SkmelSelection[]
   vitalHistory: VitalEntry[]
+  pain: PainState
+  quickCheck: QuickCheckEntry[]
+  flightInfo: FlightInfo
+  theme: Theme
 }

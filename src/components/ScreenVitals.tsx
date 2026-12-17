@@ -1,6 +1,8 @@
 import { useState, type Dispatch, type FormEvent, type SetStateAction } from 'react'
+import { AlertTriangle } from 'lucide-react'
 import { getTranslation } from '../data/translations'
 import type { PatientLang, VitalEntry } from '../types/medical'
+import { getVitalWarnings, worstSeverity } from '../utils/vitalWarnings'
 
 export interface VitalDraft {
   sys: string
@@ -189,8 +191,14 @@ export function ScreenVitals({ language, draft, setDraft, history, onAdd, onDele
         <h3 id="history-title" className="text-lg font-bold">{t.intake.history}</h3>
         {sortedHistory.length === 0 && <p className="text-sm text-slate-600">{t.intake.emptyHistory}</p>}
         <ol className="space-y-3">
-          {sortedHistory.map((entry) => (
-            <li key={entry.id} className="rounded-xl border border-slate-200 p-4">
+          {sortedHistory.map((entry) => {
+            const severity = worstSeverity(entry, language)
+            const warnings = getVitalWarnings(entry, language)
+            return (
+            <li
+              key={entry.id}
+              className={`rounded-xl border p-4 ${severity === 'critical' ? 'border-red-300 bg-red-50' : severity === 'warning' ? 'border-orange-300 bg-orange-50' : 'border-slate-200'}`}
+            >
               <div className="flex items-start justify-between gap-2">
                 <time dateTime={entry.timestamp} className="font-semibold">
                   {new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(entry.timestamp))}
@@ -212,8 +220,19 @@ export function ScreenVitals({ language, draft, setDraft, history, onAdd, onDele
                 {entry.temperature !== undefined && <li>{t.vitals.temperature}: {entry.temperature} {t.vitals.units.temperature}</li>}
                 {entry.note && <li className="whitespace-pre-wrap break-words">{t.vitals.note}: {entry.note}</li>}
               </ul>
+              {warnings.length > 0 && (
+                <ul className="mt-2 space-y-1 text-sm">
+                  {warnings.map((warning) => (
+                    <li key={warning.label + warning.message} className={`flex items-start gap-1.5 font-medium ${warning.severity === 'critical' ? 'text-red-700' : 'text-orange-700'}`}>
+                      <AlertTriangle size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
+                      <span><strong>{warning.label}:</strong> {warning.message}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
-          ))}
+            )
+          })}
         </ol>
       </section>
     </div>

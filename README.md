@@ -5,10 +5,12 @@
 ## Funktionen
 
 - **Offline-First:** Nutzung ohne Netz; Eingaben und Verlauf bleiben lokal auf dem Gerät.
-- **Mehrsprachiger SKMEL-Fragebogen:** Deutsch, Englisch und Japanisch (DE / EN / JA) für Patient:innen; Crew-Ansicht auf Deutsch oder Englisch.
+- **Mehrsprachiger SKMEL-Fragebogen:** Deutsch, Englisch, Japanisch und Spanisch (DE / EN / JA / ES) für Patient:innen; Crew-Ansicht auf Deutsch oder Englisch.
 - **Vitalwerte-Verlauf:** Blutdruck (BP), Herzfrequenz (HR), Blutzucker (BZ), Sauerstoffsättigung (SpO₂), Temperatur (T) und Notizen mit Zeitstempeln erfassen und verwalten.
 - **Crew-Übersetzung auf einen Blick:** ausgefüllte Antworten und Messwerte kompakt anzeigen.
 - **Weitergabe:** Text kopieren, PNG exportieren und – sofern vom Gerät unterstützt – über die systemeigene Teilen-Funktion (z. B. AirDrop) teilen; andernfalls Datei herunterladen.
+- **Sofort-Check & Schmerz:** zeitgestempelte Ja/Nein/Unklar-Antworten, Schmerzskala und anklickbares Körper-Schema.
+- **Kabinenbetrieb:** Crew-Ansicht von jedem Screen aus, optionale Flug-/Patientendaten, Dunkelmodus und Hinweise auf auffällige Vitalwerte.
 
 ## Tech-Stack
 
@@ -16,7 +18,7 @@ React · TypeScript · Vite · Tailwind CSS · Lucide Icons (`lucide-react`) · 
 
 ## Projektstatus
 
-**Web-App implementiert, Release noch offen:** Sprachwahl, sechsteiliger SKMEL-Fragebogen, Vitalwerte-Historie und Crew-Übergabe (Kopieren, PNG, Teilen, Reset) sind vorhanden. PWA-Manifest und Capacitor-Vorlage sind eingerichtet. Automatisierte End-to-End-Tests, Tests auf echten Smartphones, native Builds sowie fachliche/rechtliche App-Store-Prüfungen stehen noch aus; siehe [PLAN.md](PLAN.md).
+**Web-App implementiert, Release noch offen:** Fragebogen, Vitalwerte, Schmerz und Sofort-Check werden lokal gespeichert und in der Crew-Sprache zusammengefasst. PWA-Manifest und Capacitor-Vorlage sind eingerichtet. Automatisierte End-to-End-Tests, Flugmodus-Tests auf echten Smartphones, native Builds sowie fachliche/rechtliche App-Store-Prüfungen stehen noch aus; siehe [PLAN.md](PLAN.md).
 
 ## Lokal starten
 
@@ -46,3 +48,5 @@ Danach können die Projekte mit `npx cap open ios` bzw. `npx cap open android` i
 ## Datenschutz & medizinischer Hinweis
 
 Patientenangaben werden lokal gespeichert; bei gemeinsam genutzten Geräten müssen sie nach der Übergabe bewusst gelöscht werden. Exportierte Bilder und geteilte Dateien liegen außerhalb der App und müssen gesondert geschützt werden. **CabinMed Assist dient ausschließlich der Kommunikation und Dokumentation. Die App ersetzt weder eine ärztliche Diagnose noch eine medizinische Behandlung oder bestehende Notfallverfahren.**
+
+Warnfarben bei Vitalwerten sind **keine Diagnose oder medizinische Handlungsanweisung**; die Grenzwerte und Übersetzungen müssen vor operativem Einsatz fachlich geprüft werden.

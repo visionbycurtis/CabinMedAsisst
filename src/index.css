@@ -11,3 +11,50 @@ body {
   min-width: 320px;
   margin: 0;
 }
+
+/* Nur der explizite Kabinenlicht-Schalter aktiviert den Dunkelmodus. */
+html.dark {
+  color-scheme: dark;
+  --body-neutral: #334155;
+  --body-stroke: #94a3b8;
+}
+
+html:not(.dark) {
+  --body-neutral: #e2e8f0;
+  --body-stroke: #94a3b8;
+}
+
+html.dark body {
+  background: #0b1220;
+  color: #f1f5f9;
+}
+
+html.dark .bg-white { background-color: #111827; }
+html.dark .bg-slate-50,
+html.dark .bg-slate-100 { background-color: #1e293b; }
+html.dark .bg-red-50 { background-color: #3b1d27; }
+html.dark .bg-orange-50,
+html.dark .bg-amber-50 { background-color: #3c2b1d; }
+html.dark .bg-green-50 { background-color: #16352c; }
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .border-slate-400 { border-color: #475569; }
+html.dark .text-slate-900,
+html.dark .text-slate-800 { color: #f1f5f9; }
+html.dark .text-slate-700,
+html.dark .text-slate-600 { color: #cbd5e1; }
+html.dark .text-slate-500 { color: #94a3b8; }
+html.dark .text-red-700,
+html.dark .text-red-800,
+html.dark .text-red-900,
+html.dark .text-red-950 { color: #fda4af; }
+html.dark .text-orange-700,
+html.dark .text-amber-900,
+html.dark .text-amber-950 { color: #fdba74; }
+html.dark .text-green-900 { color: #bbf7d0; }
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #1e293b;
+  color: #f8fafc;
+}

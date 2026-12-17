@@ -1,8 +1,25 @@
-import type { AppScreen, AppState, CrewLang, PatientLang, SkmelCategory, SkmelSelection, VitalEntry } from '../types/medical'
+import type {
+  AppScreen,
+  AppState,
+  BodyRegion,
+  CrewLang,
+  FlightInfo,
+  PainState,
+  PatientLang,
+  QuickCheckAnswer,
+  QuickCheckEntry,
+  QuickCheckId,
+  SkmelCategory,
+  SkmelSelection,
+  Theme,
+  VitalEntry,
+} from '../types/medical'
+import { BODY_REGIONS, QUICK_CHECK_IDS } from '../types/medical'
 
 const STORAGE_KEY = 'cabinmed-assist:state:v1'
 const screens: AppScreen[] = ['crew-language', 'patient-language', 'intake']
 const categories: SkmelCategory[] = ['s', 'k', 'a', 'm', 'e', 'l']
+const quickCheckIds: readonly QuickCheckId[] = QUICK_CHECK_IDS
 
 export const initialState = (): AppState => ({
   version: 1,
@@ -11,6 +28,10 @@ export const initialState = (): AppState => ({
   patientLang: null,
   skmelSelections: [],
   vitalHistory: [],
+  pain: { level: null, regions: [] },
+  quickCheck: [],
+  flightInfo: { flightNumber: '', seat: '', age: '', sex: '' },
+  theme: 'light',
 })
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -18,7 +39,10 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 const isCrewLang = (value: unknown): value is CrewLang => value === 'de' || value === 'en'
 const isPatientLang = (value: unknown): value is PatientLang =>
-  value === 'de' || value === 'en' || value === 'ja'
+  value === 'de' || value === 'en' || value === 'ja' || value === 'es'
+const isTheme = (value: unknown): value is Theme => value === 'light' || value === 'dark'
+const isQuickCheckAnswer = (value: unknown): value is QuickCheckAnswer =>
+  value === 'yes' || value === 'no' || value === 'unclear'
 
 const isSelection = (value: unknown): value is SkmelSelection =>
   isRecord(value) &&
@@ -43,7 +67,36 @@ const isVital = (value: unknown): value is VitalEntry =>
   isOptionalNumber(value.temperature) &&
   (value.note === undefined || typeof value.note === 'string')
 
-const isAppState = (value: unknown): value is AppState =>
+const isPain = (value: unknown): value is PainState =>
+  isRecord(value) &&
+  (value.level === null || (typeof value.level === 'number' && value.level >= 0 && value.level <= 10)) &&
+  Array.isArray(value.regions) &&
+  value.regions.every((region: unknown) => BODY_REGIONS.includes(region as BodyRegion))
+
+const isQuickCheck = (value: unknown): value is QuickCheckEntry =>
+  isRecord(value) &&
+  quickCheckIds.includes(value.id as QuickCheckId) &&
+  isQuickCheckAnswer(value.answer) &&
+  typeof value.timestamp === 'string' &&
+  !Number.isNaN(Date.parse(value.timestamp))
+
+const isFlightInfo = (value: unknown): value is FlightInfo =>
+  isRecord(value) &&
+  typeof value.flightNumber === 'string' &&
+  typeof value.seat === 'string' &&
+  typeof value.age === 'string' &&
+  typeof value.sex === 'string'
+
+// Ältere gespeicherte Zustände enthalten die neuen Felder noch nicht; sie werden
+// beim Laden mit Standardwerten ergänzt.
+type StoredAppState = Omit<AppState, 'pain' | 'quickCheck' | 'flightInfo' | 'theme'> & {
+  pain?: PainState
+  quickCheck?: QuickCheckEntry[]
+  flightInfo?: FlightInfo
+  theme?: Theme
+}
+
+const isStoredState = (value: unknown): value is StoredAppState =>
   isRecord(value) &&
   value.version === 1 &&
   screens.includes(value.screen as AppScreen) &&
@@ -52,7 +105,23 @@ const isAppState = (value: unknown): value is AppState =>
   Array.isArray(value.skmelSelections) &&
   value.skmelSelections.every(isSelection) &&
   Array.isArray(value.vitalHistory) &&
-  value.vitalHistory.every(isVital)
+  value.vitalHistory.every(isVital) &&
+  (value.pain === undefined || isPain(value.pain)) &&
+  (value.quickCheck === undefined || (Array.isArray(value.quickCheck) && value.quickCheck.every(isQuickCheck))) &&
+  (value.flightInfo === undefined || isFlightInfo(value.flightInfo)) &&
+  (value.theme === undefined || isTheme(value.theme))
+
+function normalize(stored: StoredAppState): AppState {
+  const base = initialState()
+  return {
+    ...base,
+    ...stored,
+    pain: stored.pain ?? base.pain,
+    quickCheck: stored.quickCheck ?? base.quickCheck,
+    flightInfo: stored.flightInfo ?? base.flightInfo,
+    theme: stored.theme ?? base.theme,
+  }
+}
 
 export function loadState(): AppState {
   try {
@@ -60,12 +129,12 @@ export function loadState(): AppState {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (!stored) return initialState()
     const parsed: unknown = JSON.parse(stored)
-    if (isAppState(parsed)) return parsed
+    if (isStoredState(parsed)) return normalize(parsed)
     // Phase 1/2 verwendete "vitals"; die alte Form ohne Verlust übernehmen.
     if (isRecord(parsed) && Array.isArray(parsed.vitals)) {
       const { vitals, ...rest } = parsed
       const migrated = { ...rest, vitalHistory: vitals }
-      if (isAppState(migrated)) return migrated
+      if (isStoredState(migrated)) return normalize(migrated)
     }
     return initialState()
   } catch {
@@ -77,7 +146,7 @@ export function loadState(): AppState {
 export type StorageResult = { ok: true } | { ok: false; reason: 'unavailable' | 'quota' }
 
 export function saveState(state: AppState): StorageResult {
-  if (!isAppState(state) || typeof localStorage === 'undefined') {
+  if (!isStoredState(state) || typeof localStorage === 'undefined') {
     return { ok: false, reason: 'unavailable' }
   }
   try {

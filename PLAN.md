@@ -48,3 +48,16 @@ Ziel: eine mobile-first, web-first Kommunikations- und Dokumentationshilfe für 
 - [ ] iOS- und Android-Projekte/Builds erstellen und Offline-Verhalten in beiden Apps prüfen (noch keine nativen Ordner angelegt).
 - [x] Lokale Speicherung, Export-Risiken und medizinischen Disclaimer in der README dokumentieren.
 - [ ] Datenschutz und medizinische Inhalte fachlich/rechtlich prüfen; App-Store-Anforderungen und Release-Checkliste vor Veröffentlichung abschließen.
+
+## Phase 6: Praxisfunktionen für den Flugbetrieb
+
+- [x] Crew-Übersetzung über Header und fixierten Button auf allen Screens/Tabs erreichbar machen; Live-Zähler für Antworten, Messungen, Schmerz, Sofort-Check und Kopfdaten.
+- [x] Fragen/Antworten auf Screen 3 vorübergehend in Crew-Sprache anzeigen, ohne die Patientensprache zu ändern.
+- [x] Offline-App-Shell einschließlich lokal gebündelter Übersetzungen, SVGs und Icons per Service Worker precachen (echte Flugmodus-Tests bleiben in Phase 5 offen).
+- [x] Schmerzskala 0–10 und anklickbares Körper-Schema mit mehreren Regionen speichern und in Text/PNG übernehmen.
+- [x] Sofort-Check mit zeitgestempelten Ja/Nein/Unklar-Antworten speichern und in Crew-Sprache übergeben.
+- [x] Flugnummer, Sitzplatz, ungefähres Alter und Geschlecht optional lokal erfassen und in Text/PNG übernehmen.
+- [x] Dunkelmodus umschaltbar und lokal gespeichert einrichten.
+- [x] Auffällige Vitalwerte nach den vorgesehenen Schwellen im Verlauf, Crew-Modal und PNG farblich kennzeichnen; mmol/L bei BZ für die Prüfung umrechnen.
+- [x] Spanisch (`es`) als vierte Patientensprache mit Texten für alle Screens aktivieren.
+- [ ] Fachliche Bewertung der Warnschwellen, Übersetzungen und Warn-Darstellung auf echten Geräten abschließen (vor operativem Einsatz).

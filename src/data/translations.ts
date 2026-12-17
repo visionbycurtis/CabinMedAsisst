@@ -1,4 +1,4 @@
-import type { CrewLang, PatientLang, SkmelCategory } from '../types/medical'
+import type { BodyRegion, CrewLang, PatientLang, QuickCheckId, SkmelCategory } from '../types/medical'
 
 // Stabile Antwort-IDs: Gespeicherte Auswahlen enthalten niemals übersetzte Texte.
 // Bei zeitlich exklusiven Antworten (z. B. letzte Mahlzeit) muss die UI in Phase 3
@@ -26,7 +26,7 @@ export const LANGUAGE_CHOICES = [
   { code: 'de', name: 'Deutsch', available: true },
   { code: 'en', name: 'English', available: true },
   { code: 'ja', name: '日本語', available: true },
-  { code: 'es', name: 'Español', available: false },
+  { code: 'es', name: 'Español', available: true },
   { code: 'fr', name: 'Français', available: false },
   { code: 'tr', name: 'Türkçe', available: false },
   { code: 'zh', name: '中文', available: false },
@@ -67,6 +67,8 @@ export interface Translation {
     title: string
     skmelTab: string
     vitalsTab: string
+    painTab: string
+    quickTab: string
     selectMultiple: string
     addEntry: string
     history: string
@@ -84,7 +86,6 @@ export interface Translation {
     note: string
     timestamp: string
     units: { bp: string; hr: string; spo2: string; temperature: string }
-    // BZ-Einheit und Umrechnung werden vor der Vitalwerte-Erfassung festgelegt.
     glucoseUnitPending: string
     glucoseUnit: string
     saveMeasurement: string
@@ -94,6 +95,55 @@ export interface Translation {
     deleteMeasurement: string
     deleteConfirm: string
     quickValues: string
+  }
+  pain: {
+    title: string
+    prompt: string
+    scaleLabel: string
+    noPain: string
+    worstPain: string
+    bodyTitle: string
+    front: string
+    back: string
+    selectedRegions: string
+    noneSelected: string
+    regions: Record<BodyRegion, string>
+  }
+  quickCheck: {
+    title: string
+    prompt: string
+    answeredAt: string
+    yes: string
+    no: string
+    unclear: string
+    questions: Record<QuickCheckId, string>
+  }
+  flight: {
+    title: string
+    optional: string
+    flightNumber: string
+    seat: string
+    age: string
+    sex: string
+    sexOptions: { m: string; f: string; d: string }
+  }
+  header: {
+    crewView: string
+    crewViewAria: string
+    showCrewLang: string
+    showPatientLang: string
+  }
+  darkMode: {
+    toggleLight: string
+    toggleDark: string
+  }
+  vitalWarnings: {
+    spo2Low: string
+    spo2Critical: string
+    hr: string
+    sys: string
+    bz: string
+    temperature: string
   }
   crewModal: {
     open: string
@@ -162,6 +212,8 @@ export const translations = {
       title: 'Angaben erfassen',
       skmelTab: 'Fragebogen',
       vitalsTab: 'Vitalwerte',
+      painTab: 'Schmerz',
+      quickTab: 'Sofort-Check',
       selectMultiple: 'Mehrere Antworten möglich',
       addEntry: 'Messung hinzufügen',
       history: 'Verlauf',
@@ -242,6 +294,65 @@ export const translations = {
       deleteConfirm: 'Diese Messung wirklich löschen?',
       quickValues: 'Schnellwerte',
     },
+    pain: {
+      title: 'Schmerz',
+      prompt: 'Wie stark sind Ihre Schmerzen gerade (0–10)?',
+      scaleLabel: 'Schmerzskala',
+      noPain: 'Kein Schmerz',
+      worstPain: 'Stärkster vorstellbarer Schmerz',
+      bodyTitle: 'Wo tut es weh?',
+      front: 'Vorderseite',
+      back: 'Rückseite',
+      selectedRegions: 'Markierte Stellen',
+      noneSelected: 'Keine Stellen markiert',
+      regions: {
+        head: 'Kopf', chest: 'Brust', abdomen: 'Bauch', back: 'Rücken',
+        leftArm: 'Linker Arm', rightArm: 'Rechter Arm',
+        leftLeg: 'Linkes Bein', rightLeg: 'Rechtes Bein',
+      },
+    },
+    quickCheck: {
+      title: 'Sofort-Check',
+      prompt: 'Zeitkritische Fragen – tippen Sie auf eine Antwort',
+      answeredAt: 'Beantwortet',
+      yes: 'Ja',
+      no: 'Nein',
+      unclear: 'Unklar',
+      questions: {
+        freeBreathing: 'Können Sie frei atmen?',
+        chestPressure: 'Haben Sie Brustschmerzen oder Druck auf der Brust?',
+        aloneOnBoard: 'Sind Sie allein an Bord?',
+        needDoctor: 'Brauchen Sie einen Arzt an Bord?',
+        betterOrWorse: 'Wird es gerade schlechter?',
+      },
+    },
+    flight: {
+      title: 'Flug- & Patientendaten',
+      optional: 'Optional – erscheint in der Crew-Übersicht und im PNG-Export',
+      flightNumber: 'Flugnummer',
+      seat: 'Sitzplatz',
+      age: 'Alter (ca.)',
+      sex: 'Geschlecht',
+      sexOptions: { m: 'Männlich', f: 'Weiblich', d: 'Divers' },
+    },
+    header: {
+      crewView: 'Crew-Ansicht / Übersetzen',
+      crewViewAria: 'Crew-Ansicht öffnen',
+      showCrewLang: 'In Crew-Sprache anzeigen',
+      showPatientLang: 'In Patientensprache anzeigen',
+    },
+    darkMode: {
+      toggleLight: 'Dunkelmodus aktivieren',
+      toggleDark: 'Hellmodus aktivieren',
+    },
+    vitalWarnings: {
+      spo2Low: 'SpO₂ unter 94 %',
+      spo2Critical: 'SpO₂ unter 90 % – kritisch!',
+      hr: 'Puls außerhalb von 50–110 /min',
+      sys: 'Blutdruck außerhalb von 90–160 mmHg',
+      bz: 'Blutzucker außerhalb von 70–200 mg/dL',
+      temperature: 'Temperatur außerhalb von 35,5–38,5 °C',
+    },
     crewModal: {
       open: 'Crew-Übersicht öffnen', title: 'Übersicht für die Crew',
       empty: 'Noch keine Angaben erfasst.', answers: 'Antworten',
@@ -295,6 +406,8 @@ export const translations = {
       title: 'Record information',
       skmelTab: 'Questionnaire',
       vitalsTab: 'Vital signs',
+      painTab: 'Pain',
+      quickTab: 'Quick check',
       selectMultiple: 'Select all that apply',
       addEntry: 'Add measurement',
       history: 'History',
@@ -375,6 +488,65 @@ export const translations = {
       deleteConfirm: 'Delete this measurement?',
       quickValues: 'Quick values',
     },
+    pain: {
+      title: 'Pain',
+      prompt: 'How much pain do you have right now (0–10)?',
+      scaleLabel: 'Pain scale',
+      noPain: 'No pain',
+      worstPain: 'Worst pain imaginable',
+      bodyTitle: 'Where does it hurt?',
+      front: 'Front',
+      back: 'Back',
+      selectedRegions: 'Marked areas',
+      noneSelected: 'No areas marked',
+      regions: {
+        head: 'Head', chest: 'Chest', abdomen: 'Abdomen', back: 'Back',
+        leftArm: 'Left arm', rightArm: 'Right arm',
+        leftLeg: 'Left leg', rightLeg: 'Right leg',
+      },
+    },
+    quickCheck: {
+      title: 'Quick check',
+      prompt: 'Time-critical questions – tap an answer',
+      answeredAt: 'Answered',
+      yes: 'Yes',
+      no: 'No',
+      unclear: 'Unclear',
+      questions: {
+        freeBreathing: 'Can you breathe normally?',
+        chestPressure: 'Do you have chest pain or pressure?',
+        aloneOnBoard: 'Are you travelling alone on board?',
+        needDoctor: 'Do you need a doctor on board?',
+        betterOrWorse: 'Is it getting worse right now?',
+      },
+    },
+    flight: {
+      title: 'Flight & patient details',
+      optional: 'Optional – shown in the crew summary and PNG export',
+      flightNumber: 'Flight number',
+      seat: 'Seat',
+      age: 'Age (approx.)',
+      sex: 'Sex',
+      sexOptions: { m: 'Male', f: 'Female', d: 'Diverse' },
+    },
+    header: {
+      crewView: 'Crew view / Translate',
+      crewViewAria: 'Open crew view',
+      showCrewLang: 'Show in crew language',
+      showPatientLang: 'Show in patient language',
+    },
+    darkMode: {
+      toggleLight: 'Enable dark mode',
+      toggleDark: 'Enable light mode',
+    },
+    vitalWarnings: {
+      spo2Low: 'SpO₂ below 94 %',
+      spo2Critical: 'SpO₂ below 90 % – critical',
+      hr: 'Pulse outside 50–110 /min',
+      sys: 'Blood pressure outside 90–160 mmHg',
+      bz: 'Glucose outside 70–200 mg/dL',
+      temperature: 'Temperature outside 35.5–38.5 °C',
+    },
     crewModal: {
       open: 'Open crew summary', title: 'Crew summary',
       empty: 'No information recorded yet.', answers: 'Answers',
@@ -428,6 +600,8 @@ export const translations = {
       title: '情報を記録',
       skmelTab: '質問票',
       vitalsTab: 'バイタルサイン',
+      painTab: '痛み',
+      quickTab: 'クイックチェック',
       selectMultiple: '複数選択できます',
       addEntry: '測定値を追加',
       history: '記録履歴',
@@ -508,6 +682,65 @@ export const translations = {
       deleteConfirm: 'この測定値を削除しますか？',
       quickValues: '入力候補',
     },
+    pain: {
+      title: '痛み',
+      prompt: '今の痛みはどのくらいですか（0～10）？',
+      scaleLabel: '痛みのスケール',
+      noPain: '痛みなし',
+      worstPain: '想像できる最大の痛み',
+      bodyTitle: 'どこが痛みますか？',
+      front: '前面',
+      back: '背面',
+      selectedRegions: '選択した部位',
+      noneSelected: '部位が選択されていません',
+      regions: {
+        head: '頭', chest: '胸', abdomen: '腹部', back: '背中',
+        leftArm: '左腕', rightArm: '右腕',
+        leftLeg: '左脚', rightLeg: '右脚',
+      },
+    },
+    quickCheck: {
+      title: 'クイックチェック',
+      prompt: '緊急の質問 – 回答をタップしてください',
+      answeredAt: '回答済み',
+      yes: 'はい',
+      no: 'いいえ',
+      unclear: '不明',
+      questions: {
+        freeBreathing: '普通に呼吸できますか？',
+        chestPressure: '胸の痛みや圧迫感はありますか？',
+        aloneOnBoard: '機内でお一人ですか？',
+        needDoctor: '機内に医師が必要ですか？',
+        betterOrWorse: '今、症状が悪くなっていますか？',
+      },
+    },
+    flight: {
+      title: '便名と患者情報',
+      optional: '任意 – 乗務員向け一覧とPNG書き出しに表示されます',
+      flightNumber: '便名',
+      seat: '座席',
+      age: '年齢（おおよそ）',
+      sex: '性別',
+      sexOptions: { m: '男性', f: '女性', d: 'その他' },
+    },
+    header: {
+      crewView: '乗務員向け表示',
+      crewViewAria: '乗務員向け表示を開く',
+      showCrewLang: '乗務員の言語で表示',
+      showPatientLang: '患者の言語で表示',
+    },
+    darkMode: {
+      toggleLight: 'ダークモードにする',
+      toggleDark: 'ライトモードにする',
+    },
+    vitalWarnings: {
+      spo2Low: 'SpO₂ 94 %未満',
+      spo2Critical: 'SpO₂ 90 %未満（危険）',
+      hr: '脈拍が50–110回/分の範囲外',
+      sys: '血圧が90–160 mmHgの範囲外',
+      bz: '血糖値が70–200 mg/dLの範囲外',
+      temperature: '体温が35.5–38.5 °Cの範囲外',
+    },
     crewModal: {
       open: '乗務員向けの一覧を開く', title: '乗務員向けの一覧',
       empty: '記録された情報はありません。', answers: '回答',
@@ -529,11 +762,205 @@ export const translations = {
       confirm: 'すべて削除', cancel: 'キャンセル',
     },
   },
+  es: {
+    ui: {
+      appSubtitle: 'Ayuda de comunicación a bordo',
+      navigation: 'Navegación',
+      crewStep: 'Tripulación',
+      patientStep: 'Paciente',
+      intakeStep: 'Registro',
+      phaseLabel: 'Fase 2 · Base de idiomas',
+      placeholder: 'La navegación y el almacenamiento local están listos. La selección de idioma y los datos médicos se añadirán en fases posteriores.',
+      disclaimer: 'Solo una ayuda de comunicación y documentación – no sustituye un diagnóstico médico ni los procedimientos de emergencia.',
+      storageFull: 'Almacenamiento lleno: los cambios solo se conservarán hasta cerrar la aplicación.',
+      storageUnavailable: 'Almacenamiento local no disponible: los cambios solo se conservarán hasta cerrar la aplicación.',
+      resetFailed: 'No se pudieron eliminar los datos. Revise el almacenamiento local del dispositivo.',
+      back: 'Atrás',
+      continue: 'Continuar',
+      availableSoon: 'Próximamente',
+      unknownAnswer: 'Respuesta no disponible',
+    },
+    crewLanguage: {
+      title: 'Idioma de la tripulación',
+      prompt: '¿En qué idioma debe ver la tripulación la información?',
+      options: { de: 'Deutsch', en: 'English' },
+    },
+    patientLanguage: {
+      title: 'Idioma del paciente',
+      prompt: '¿Qué idioma habla la persona afectada?',
+      options: { de: 'Deutsch', en: 'English', ja: '日本語', es: 'Español', fr: 'Français', tr: 'Türkçe', zh: '中文', ar: 'العربية' },
+    },
+    intake: {
+      title: 'Registrar información',
+      skmelTab: 'Cuestionario',
+      vitalsTab: 'Signos vitales',
+      painTab: 'Dolor',
+      quickTab: 'Comprobación rápida',
+      selectMultiple: 'Selección múltiple posible',
+      addEntry: 'Añadir medición',
+      history: 'Historial',
+      emptyHistory: 'Aún no hay mediciones registradas.',
+    },
+    skmel: {
+      s: {
+        label: 'S · Síntomas',
+        question: '¿Qué molestias tiene ahora mismo?',
+        options: {
+          chestPain: 'Dolor en el pecho', breathing: 'Dificultad para respirar', dizziness: 'Mareo',
+          fainting: 'Desmayo', nausea: 'Náuseas', vomiting: 'Vómitos',
+          headache: 'Dolor de cabeza', abdominalPain: 'Dolor abdominal',
+          fever: 'Fiebre', bleeding: 'Sangrado', weakness: 'Debilidad',
+        },
+      },
+      k: {
+        label: 'K · Enfermedades (últimas 6 semanas)',
+        question: '¿Ha estado enfermo/a o se ha operado en las últimas 6 semanas?',
+        options: {
+          heart: 'Enfermedad cardíaca', lungs: 'Enfermedad pulmonar', diabetes: 'Diabetes',
+          seizures: 'Convulsiones / epilepsia', infection: 'Infección / fiebre',
+          surgery: 'Cirugía', other: 'Otra enfermedad',
+        },
+      },
+      a: {
+        label: 'A · Alergias',
+        question: '¿Tiene alergias? ¿A qué?',
+        options: {
+          medication: 'Medicamentos', food: 'Alimentos', insect: 'Picaduras de insectos',
+          latex: 'Látex', other: 'Otra alergia', unsure: 'No sabe',
+        },
+      },
+      m: {
+        label: 'M · Medicación',
+        question: '¿Qué medicamentos toma o ha tomado hoy?',
+        options: {
+          regular: 'Medicación habitual', today: 'Medicación tomada hoy',
+          new: 'Medicación nueva', painRelief: 'Analgésico', insulin: 'Insulina',
+          bloodThinner: 'Anticoagulante', inhaler: 'Inhalador para el asma',
+          unsure: 'No sabe',
+        },
+      },
+      e: {
+        label: 'E · Suceso',
+        question: '¿Qué ha ocurrido?',
+        options: {
+          fall: 'Caída', injury: 'Lesión', sudden: 'Comenzó de repente',
+          duringFlight: 'Comenzó durante el vuelo', beforeFlight: 'Comenzó antes del vuelo',
+          unconscious: 'Perdió el conocimiento', seizure: 'Convulsión', other: 'Otra cosa',
+        },
+      },
+      l: {
+        label: 'L · Última comida / bebida / alcohol',
+        question: '¿Cuándo comió o bebió por última vez? ¿Tomó alcohol?',
+        options: {
+          under2h: 'Última comida hace menos de 2 horas',
+          twoToSixHours: 'Última comida hace 2–6 horas',
+          overSixHours: 'Última comida hace más de 6 horas',
+          noMealToday: 'No ha comido hoy', water: 'Bebió agua',
+          alcohol: 'Bebió alcohol', unsure: 'No sabe',
+        },
+      },
+    },
+    vitals: {
+      bp: 'Presión arterial (PA)', systolic: 'SYS', diastolic: 'DIA',
+      hr: 'Frecuencia cardíaca (FC)', bz: 'Glucosa en sangre (BZ)',
+      spo2: 'Saturación de oxígeno (SpO₂)', temperature: 'Temperatura (T)',
+      note: 'Nota', timestamp: 'Hora',
+      units: { bp: 'mmHg', hr: 'latidos/min', spo2: '%', temperature: '°C' },
+      glucoseUnitPending: 'Elija la unidad de glucosa antes de introducir el valor',
+      glucoseUnit: 'Unidad de glucosa',
+      saveMeasurement: 'Guardar medición',
+      invalidInput: 'Introduzca valores dentro de los rangos indicados.',
+      incompleteBp: 'Introduzca SYS y DIA juntos.',
+      emptyMeasurement: 'Introduzca al menos una medición o una nota.',
+      deleteMeasurement: 'Eliminar medición',
+      deleteConfirm: '¿Eliminar esta medición?',
+      quickValues: 'Valores rápidos',
+    },
+    pain: {
+      title: 'Dolor',
+      prompt: '¿Cuánto dolor tiene ahora mismo (0–10)?',
+      scaleLabel: 'Escala de dolor',
+      noPain: 'Sin dolor',
+      worstPain: 'El peor dolor imaginable',
+      bodyTitle: '¿Dónde le duele?',
+      front: 'Frente',
+      back: 'Espalda',
+      selectedRegions: 'Zonas marcadas',
+      noneSelected: 'Sin zonas marcadas',
+      regions: {
+        head: 'Cabeza', chest: 'Pecho', abdomen: 'Abdomen', back: 'Espalda',
+        leftArm: 'Brazo izquierdo', rightArm: 'Brazo derecho',
+        leftLeg: 'Pierna izquierda', rightLeg: 'Pierna derecha',
+      },
+    },
+    quickCheck: {
+      title: 'Comprobación rápida',
+      prompt: 'Preguntas urgentes – pulse una respuesta',
+      answeredAt: 'Respondido',
+      yes: 'Sí',
+      no: 'No',
+      unclear: 'No claro',
+      questions: {
+        freeBreathing: '¿Puede respirar con normalidad?',
+        chestPressure: '¿Tiene dolor o presión en el pecho?',
+        aloneOnBoard: '¿Viaja solo/a a bordo?',
+        needDoctor: '¿Necesita un médico a bordo?',
+        betterOrWorse: '¿Está empeorando ahora?',
+      },
+    },
+    flight: {
+      title: 'Datos del vuelo y del paciente',
+      optional: 'Opcional – aparece en el resumen de la tripulación y en la exportación PNG',
+      flightNumber: 'Número de vuelo',
+      seat: 'Asiento',
+      age: 'Edad (aprox.)',
+      sex: 'Sexo',
+      sexOptions: { m: 'Masculino', f: 'Femenino', d: 'Diverso' },
+    },
+    header: {
+      crewView: 'Vista de tripulación',
+      crewViewAria: 'Abrir vista de tripulación',
+      showCrewLang: 'Mostrar en el idioma de la tripulación',
+      showPatientLang: 'Mostrar en el idioma del paciente',
+    },
+    darkMode: {
+      toggleLight: 'Activar modo oscuro',
+      toggleDark: 'Activar modo claro',
+    },
+    vitalWarnings: {
+      spo2Low: 'SpO₂ por debajo del 94 %',
+      spo2Critical: 'SpO₂ por debajo del 90 % – crítico',
+      hr: 'Pulso fuera de 50–110 /min',
+      sys: 'Presión arterial fuera de 90–160 mmHg',
+      bz: 'Glucosa fuera de 70–200 mg/dL',
+      temperature: 'Temperatura fuera de 35,5–38,5 °C',
+    },
+    crewModal: {
+      open: 'Abrir resumen de la tripulación', title: 'Resumen para la tripulación',
+      empty: 'Aún no se ha registrado información.', answers: 'Respuestas',
+      vitalHistory: 'Historial de signos vitales', add: '+ Medición',
+      edit: 'Editar', delete: 'Eliminar', close: 'Cerrar',
+      saveChanges: 'Guardar cambios', editMeasurement: 'Editar medición',
+    },
+    export: {
+      copyText: 'Copiar texto', copied: 'Texto copiado',
+      copyFailed: 'No se pudo copiar', savePng: 'Guardar como imagen (PNG)',
+      share: 'Compartir / AirDrop', download: 'Descargar archivo',
+      shareUnavailable: 'Compartir no disponible – descargue el archivo',
+      exportFailed: 'No se pudo exportar', shareCancelled: 'Compartir cancelado',
+      copyManually: 'Texto para copiar manualmente:',
+    },
+    reset: {
+      button: 'Eliminar datos locales', title: '¿Eliminar toda la información?',
+      message: 'Todas las respuestas y signos vitales guardados localmente se eliminarán de forma permanente.',
+      confirm: 'Eliminar todo', cancel: 'Cancelar',
+    },
+  },
 } satisfies Record<PatientLang, Translation>
 
 // Fremde/alte Sprachcodes werden bewusst auf Englisch zurückgeführt.
 export function getTranslation(lang: string | null | undefined): Translation {
-  return lang === 'de' || lang === 'en' || lang === 'ja' ? translations[lang] : translations.en
+  return lang === 'de' || lang === 'en' || lang === 'ja' || lang === 'es' ? translations[lang] : translations.en
 }
 
 export function getSkmelOptionLabel(

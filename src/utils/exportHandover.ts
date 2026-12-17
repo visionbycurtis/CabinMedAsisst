@@ -1,9 +1,11 @@
 import { getSkmelOptionLabel, getTranslation } from '../data/translations'
-import type { AppState, CrewLang, SkmelCategory, VitalEntry } from '../types/medical'
+import { QUICK_CHECK_IDS, type AppState, type CrewLang, type SkmelCategory, type VitalEntry } from '../types/medical'
+import { getVitalWarnings, type Severity } from './vitalWarnings'
 
 export interface HandoverRow {
   label: string
   value: string
+  severity?: Severity
 }
 
 export interface HandoverImage {
@@ -25,9 +27,30 @@ export function createVitalRows(entry: VitalEntry, language: CrewLang): Handover
   return rows
 }
 
-export function createHandoverRows(state: AppState, language: CrewLang): HandoverRow[] {
+function warningRows(entry: VitalEntry, language: CrewLang): HandoverRow[] {
+  return getVitalWarnings(entry, language).map((warning) => ({
+    label: `${warning.severity === 'critical' ? '⚠⚠' : '⚠'} ${warning.label}`,
+    value: warning.message,
+    severity: warning.severity,
+  }))
+}
+
+function flightRows(state: AppState, language: CrewLang): HandoverRow[] {
+  const t = getTranslation(language)
+  const { flightNumber, seat, age, sex } = state.flightInfo
+  const rows: HandoverRow[] = []
+  if (flightNumber.trim()) rows.push({ label: t.flight.flightNumber, value: flightNumber.trim() })
+  if (seat.trim()) rows.push({ label: t.flight.seat, value: seat.trim() })
+  if (age.trim()) rows.push({ label: t.flight.age, value: age.trim() })
+  if (sex) rows.push({ label: t.flight.sex, value: t.flight.sexOptions[sex as 'm' | 'f' | 'd'] ?? sex })
+  return rows
+}
+
+export function createHandoverSummaryRows(state: AppState, language: CrewLang): HandoverRow[] {
   const t = getTranslation(language)
   const rows: HandoverRow[] = []
+
+  rows.push(...flightRows(state, language))
 
   for (const category of categories) {
     const optionIds = state.skmelSelections.find((item) => item.category === category)?.optionIds ?? []
@@ -39,6 +62,34 @@ export function createHandoverRows(state: AppState, language: CrewLang): Handove
     }
   }
 
+  if (state.pain.level !== null || state.pain.regions.length > 0) {
+    if (state.pain.level !== null) {
+      rows.push({ label: t.pain.scaleLabel, value: `${state.pain.level} / 10` })
+    }
+    if (state.pain.regions.length > 0) {
+      rows.push({
+        label: t.pain.selectedRegions,
+        value: state.pain.regions.map((region) => t.pain.regions[region]).join(', '),
+      })
+    }
+  }
+
+  for (const id of QUICK_CHECK_IDS) {
+    const answer = state.quickCheck.find((entry) => entry.id === id)
+    if (!answer) continue
+    const answerLabel = answer.answer === 'yes' ? t.quickCheck.yes : answer.answer === 'no' ? t.quickCheck.no : t.quickCheck.unclear
+    rows.push({
+      label: t.quickCheck.questions[id],
+      value: `${answerLabel} · ${new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(answer.timestamp))}`,
+    })
+  }
+
+  return rows
+}
+
+export function createHandoverRows(state: AppState, language: CrewLang): HandoverRow[] {
+  const t = getTranslation(language)
+  const rows = createHandoverSummaryRows(state, language)
   const history = [...state.vitalHistory].sort((a, b) => b.timestamp.localeCompare(a.timestamp))
   history.forEach((entry: VitalEntry, index) => {
     rows.push({
@@ -46,6 +97,7 @@ export function createHandoverRows(state: AppState, language: CrewLang): Handove
       value: new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(entry.timestamp)),
     })
     rows.push(...createVitalRows(entry, language))
+    rows.push(...warningRows(entry, language))
   })
 
   return rows
@@ -100,7 +152,7 @@ export function renderHandoverPng(state: AppState, language: CrewLang): Handover
   const t = getTranslation(language)
   const rows = createHandoverRows(state, language)
   context.font = '20px system-ui, sans-serif'
-  const lines = (rows.length > 0 ? rows.map(({ label, value }) => `${label}: ${value}`) : [t.crewModal.empty])
+  const lines = (rows.length ? rows.map(({ label, value }) => `${label}: ${value}`) : [t.crewModal.empty])
     .map((text) => wrapText(context, text, width - padding * 2))
   const height = 145 + lines.reduce((sum, group) => sum + group.length * lineHeight + 13, 0) + padding
   // Schutz vor zu großen Canvas-Allokationen auf Mobilgeräten.
@@ -123,15 +175,16 @@ export function renderHandoverPng(state: AppState, language: CrewLang): Handover
   context.fillRect(padding, 121, width - padding * 2, 1)
 
   context.font = '20px system-ui, sans-serif'
-  context.fillStyle = '#0f172a'
   let y = 157
-  for (const group of lines) {
+  lines.forEach((group, index) => {
+    const severity = rows[index]?.severity
+    context.fillStyle = severity === 'critical' ? '#dc2626' : severity === 'warning' ? '#ea580c' : '#0f172a'
     for (const line of group) {
       context.fillText(line, padding, y)
       y += lineHeight
     }
     y += 13
-  }
+  })
   const base64 = canvas.toDataURL('image/png').split(',')[1]
   if (!base64) throw new Error('PNG unavailable')
   const bytes = Uint8Array.from(atob(base64), (character) => character.charCodeAt(0))

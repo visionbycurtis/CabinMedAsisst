@@ -1,16 +1,18 @@
-import { useState } from 'react'
-import { ClipboardList, HeartPulse } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ClipboardList, HeartPulse, Languages, Moon, Sun } from 'lucide-react'
 import { ConfirmDialog } from './components/ConfirmDialog'
 import { CrewModal } from './components/CrewModal'
 import { ScreenCrewLang } from './components/ScreenCrewLang'
 import { ScreenPatientLang } from './components/ScreenPatientLang'
+import { ScreenPain } from './components/ScreenPain'
+import { ScreenQuickCheck } from './components/ScreenQuickCheck'
 import { ScreenSkmel } from './components/ScreenSkmel'
 import { ScreenVitals, emptyVitalDraft, type VitalDraft } from './components/ScreenVitals'
 import { getTranslation } from './data/translations'
-import type { AppState } from './types/medical'
+import type { AppState, PatientLang } from './types/medical'
 import { initialState, loadState, resetState, saveState } from './utils/storage'
 
-type IntakeTab = 'skmel' | 'vitals'
+type IntakeTab = 'skmel' | 'vitals' | 'pain' | 'quick'
 
 function App() {
   const [state, setState] = useState<AppState>(loadState)
@@ -18,6 +20,7 @@ function App() {
   const [vitalDraft, setVitalDraft] = useState<VitalDraft>(emptyVitalDraft)
   const [storageError, setStorageError] = useState('')
   const [crewModalOpen, setCrewModalOpen] = useState(false)
+  const [previewCrew, setPreviewCrew] = useState(false)
   const [confirmation, setConfirmation] = useState<{ kind: 'reset' } | { kind: 'delete'; id: string } | null>(null)
 
   // Ungültige Kombinationen aus älteren gespeicherten Zuständen nicht anzeigen.
@@ -26,10 +29,24 @@ function App() {
     : state.screen === 'intake' && !state.patientLang
       ? 'patient-language'
       : state.screen
-  const t = getTranslation(screen === 'intake' ? state.patientLang : state.crewLang ?? 'de')
+  const displayLang: PatientLang = screen === 'intake' && !previewCrew
+    ? state.patientLang ?? 'de'
+    : state.crewLang ?? 'de'
+  const t = getTranslation(displayLang)
   const crewT = getTranslation(state.crewLang ?? 'de')
   const dialogT = crewModalOpen ? crewT : t
-  const handoverCount = state.skmelSelections.reduce((sum, item) => sum + item.optionIds.length, 0) + state.vitalHistory.length
+  const handoverCount =
+    state.skmelSelections.reduce((sum, item) => sum + item.optionIds.length, 0) +
+    state.vitalHistory.length +
+    (state.pain.level !== null ? 1 : 0) +
+    state.pain.regions.length +
+    state.quickCheck.length +
+    Object.values(state.flightInfo).filter((value) => value.trim()).length
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', state.theme === 'dark')
+    document.documentElement.lang = displayLang
+  }, [state.theme, displayLang])
 
   function updateState(next: AppState) {
     const result = saveState(next)
@@ -49,6 +66,7 @@ function App() {
         setState(initialState())
         setVitalDraft(emptyVitalDraft())
         setTab('skmel')
+        setPreviewCrew(false)
         setCrewModalOpen(false)
         setStorageError('')
       } else {
@@ -69,17 +87,44 @@ function App() {
     <main
       style={{
         paddingTop: 'max(2rem, env(safe-area-inset-top))',
-        paddingBottom: screen === 'intake'
-          ? 'max(7rem, env(safe-area-inset-bottom))'
-          : 'max(2rem, env(safe-area-inset-bottom))',
+        paddingBottom: 'max(7rem, env(safe-area-inset-bottom))',
       }}
       className="flex min-h-screen min-h-dvh w-full flex-col gap-7 bg-white px-4 sm:px-6 lg:px-10"
     >
-      <header className="flex w-full items-center gap-3">
+      <header className="flex w-full flex-wrap items-center gap-3">
         <span className="rounded-xl bg-red-700 p-3 text-white" aria-hidden="true"><HeartPulse size={28} /></span>
         <div>
           <h1 className="text-xl font-bold tracking-tight">CabinMed Assist</h1>
           <p className="text-sm text-slate-600">{t.ui.appSubtitle}</p>
+        </div>
+        <div className="ml-auto flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          {screen === 'intake' && state.patientLang && (
+            <button
+              type="button"
+              onClick={() => setPreviewCrew((current) => !current)}
+              aria-pressed={previewCrew}
+              className="min-h-11 rounded-lg border border-slate-300 px-3 text-sm font-medium"
+            >
+              {previewCrew ? t.header.showPatientLang : t.header.showCrewLang}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setCrewModalOpen(true)}
+            aria-label={crewT.header.crewViewAria}
+            className="flex min-h-11 items-center gap-2 rounded-lg bg-red-700 px-3 text-sm font-semibold text-white"
+          >
+            <Languages size={18} aria-hidden="true" />
+            {crewT.header.crewView}
+          </button>
+          <button
+            type="button"
+            onClick={() => updateState({ ...state, theme: state.theme === 'dark' ? 'light' : 'dark' })}
+            aria-label={state.theme === 'dark' ? t.darkMode.toggleDark : t.darkMode.toggleLight}
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-300"
+          >
+            {state.theme === 'dark' ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+          </button>
         </div>
       </header>
 
@@ -103,8 +148,8 @@ function App() {
             ← {t.ui.back}
           </button>
           <h2 id="intake-title" className="text-2xl font-bold">{t.intake.title}</h2>
-          <div role="tablist" aria-label={t.intake.title} className="grid w-full grid-cols-2 gap-2">
-            {(['skmel', 'vitals'] as const).map((current) => (
+          <div role="tablist" aria-label={t.intake.title} className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
+            {(['skmel', 'vitals', 'pain', 'quick'] as const).map((current) => (
               <button
                 key={current}
                 type="button"
@@ -115,26 +160,32 @@ function App() {
                 onClick={() => setTab(current)}
                 className={`min-h-14 rounded-lg px-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 ${tab === current ? 'bg-red-700 text-white' : 'bg-slate-100 text-slate-800'}`}
               >
-                {current === 'skmel' ? t.intake.skmelTab : t.intake.vitalsTab}
+                {current === 'skmel' ? t.intake.skmelTab : current === 'vitals' ? t.intake.vitalsTab : current === 'pain' ? t.intake.painTab : t.intake.quickTab}
               </button>
             ))}
           </div>
           <div id="panel-skmel" role="tabpanel" aria-labelledby="tab-skmel" hidden={tab !== 'skmel'}>
             <ScreenSkmel
-              language={state.patientLang}
+              language={displayLang}
               selections={state.skmelSelections}
               onChange={(skmelSelections) => updateState({ ...state, skmelSelections })}
             />
           </div>
           <div id="panel-vitals" role="tabpanel" aria-labelledby="tab-vitals" hidden={tab !== 'vitals'}>
             <ScreenVitals
-              language={state.patientLang}
+              language={displayLang}
               draft={vitalDraft}
               setDraft={setVitalDraft}
               history={state.vitalHistory}
               onAdd={(entry) => updateState({ ...state, vitalHistory: [...state.vitalHistory, entry] })}
               onDelete={(id) => setConfirmation({ kind: 'delete', id })}
             />
+          </div>
+          <div id="panel-pain" role="tabpanel" aria-labelledby="tab-pain" hidden={tab !== 'pain'}>
+            <ScreenPain language={displayLang} pain={state.pain} onChange={(pain) => updateState({ ...state, pain })} />
+          </div>
+          <div id="panel-quick" role="tabpanel" aria-labelledby="tab-quick" hidden={tab !== 'quick'}>
+            <ScreenQuickCheck language={displayLang} entries={state.quickCheck} onChange={(quickCheck) => updateState({ ...state, quickCheck })} />
           </div>
         </section>
       )}
@@ -148,22 +199,21 @@ function App() {
         </button>
       </footer>
     </main>
-    {screen === 'intake' && (
-      <button
+    <button
         type="button"
         onClick={() => setCrewModalOpen(true)}
-        aria-label={`${crewT.crewModal.open}: ${handoverCount}`}
+        aria-label={`${crewT.header.showCrewLang}: ${handoverCount}`}
         className="fixed bottom-6 right-6 z-10 flex min-h-16 min-w-16 items-center justify-center gap-1 rounded-full bg-red-700 px-4 font-bold text-white shadow-xl hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
       >
         <ClipboardList size={23} aria-hidden="true" />
         <span aria-hidden="true">{handoverCount}</span>
-      </button>
-    )}
-    {crewModalOpen && state.crewLang && (
+    </button>
+    {crewModalOpen && (
       <CrewModal
         state={state}
-        language={state.crewLang}
+        language={state.crewLang ?? 'de'}
         storageError={storageError}
+        onChangeFlight={(flightInfo) => updateState({ ...state, flightInfo })}
         onClose={() => setCrewModalOpen(false)}
         onSaveEntry={(entry) => updateState({
           ...state,

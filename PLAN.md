@@ -4,12 +4,13 @@ Ziel: eine mobile-first, web-first Kommunikations- und Dokumentationshilfe für 
 
 ## Phase 1: Projekt-Setup & Grundgerüst
 
-- [ ] Vite mit React und TypeScript initialisieren; Tailwind CSS und `lucide-react` einrichten.
-- [ ] Mobile-First-Layout, Navigation zwischen Screens und klare Komponenten-/Datenstruktur anlegen.
-- [ ] `vite.config.ts` mit relativem Asset-Pfad und für den späteren Capacitor-Export geeignetem Build-Ordner konfigurieren.
-- [ ] Offline-First-Betrieb umsetzen: App-Shell/Assets nach erstem Laden offline verfügbar machen und Flugmodus-Verhalten testen.
-- [ ] Eingaben und Vitalwerte-Verlauf lokal per `localStorage` speichern; Datenmodell, Wiederherstellung, Validierung und Fehlerfälle bei fehlendem Speicherplatz berücksichtigen.
-- [ ] Datenschutz auf gemeinsam genutzten Geräten beachten: keine Übertragung ohne ausdrückliche Aktion, keine sensiblen Daten in Logs; lokalen Reset vorsehen.
+- [x] Vite mit React und TypeScript initialisieren; Tailwind CSS und `lucide-react` einrichten.
+- [x] Mobile-First-Layout, Navigation zwischen Screens und klare Komponenten-/Datenstruktur anlegen (zunächst Platzhalter-Screens).
+- [x] `vite.config.ts` mit relativem Asset-Pfad und für den späteren Capacitor-Export geeignetem Build-Ordner konfigurieren.
+- [x] Offline-App-Shell und Assets per Service Worker nach erstem Online-Laden für weitere Starts cachen (Produktions-Build).
+- [ ] Offline-/Flugmodus-Verhalten auf echten Geräten testen (siehe auch Phase 5).
+- [x] Zustandsmodell und `localStorage`-Helper für Eingaben/Vitalwerte-Verlauf mit Wiederherstellung, Validierung und Fehlerbehandlung bei vollem Speicher vorbereiten (Eingabeoberflächen folgen in Phase 3).
+- [x] Datenschutz im Grundgerüst berücksichtigen: keine automatische Datenübertragung oder sensiblen Logs; lokaler Reset mit vorläufiger Bestätigung (eigener Dialog folgt in Phase 4).
 
 ## Phase 2: Spracharchitektur & Flaggen
 

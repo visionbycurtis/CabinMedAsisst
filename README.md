@@ -16,17 +16,17 @@ React · TypeScript · Vite · Tailwind CSS · Lucide Icons (`lucide-react`) · 
 
 ## Projektstatus
 
-**Früher Aufbau:** Dieses Repository enthält derzeit die Dokumentation und den Entwicklungsplan, noch keine lauffähige App. Die Umsetzungsschritte stehen in [PLAN.md](PLAN.md).
+**Phase 1 – Grundgerüst:** Vite/React, Mobile-First-Einstieg, lokale Zustandsablage und eine Offline-App-Shell sind eingerichtet. Sprachen, medizinische Eingaben und Export folgen in späteren Phasen; der Flugmodus-Test auf echten Geräten steht noch aus. Die Umsetzungsschritte stehen in [PLAN.md](PLAN.md).
 
-## Lokal starten (nach dem Projekt-Setup)
-
-Die folgenden Befehle sind für die spätere Implementierung vorgesehen und funktionieren erst nach Phase 1 des Plans:
+## Lokal starten
 
 ```bash
 npm install
 npm run dev
 npm run build
 ```
+
+`npm run dev` startet den Entwicklungsserver. Für einen Offline-Test zunächst `npm run build` und `npm run preview` ausführen, die Seite einmal online öffnen und erst dann die Verbindung trennen: Der Service Worker wird nur im Produktions-Build aktiviert. Patientendaten werden lokal im Browser gespeichert; das Leeren der Browserdaten entfernt sie ebenfalls.
 
 ## Datenschutz & medizinischer Hinweis
 

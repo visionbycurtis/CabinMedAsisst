@@ -1,8 +1,8 @@
 import { getSkmelOptionLabel, getTranslation, SKMEL_OPTION_IDS } from '../data/translations'
-import type { PatientLang, SkmelCategory, SkmelSelection } from '../types/medical'
+import type { CrewLang, PatientLang, SkmelCategory, SkmelSelection } from '../types/medical'
 
 interface Props {
-  language: PatientLang
+  language: PatientLang | CrewLang
   selections: SkmelSelection[]
   onChange: (selections: SkmelSelection[]) => void
 }

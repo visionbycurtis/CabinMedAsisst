@@ -8,8 +8,8 @@ import { ScreenPain } from './components/ScreenPain'
 import { ScreenQuickCheck } from './components/ScreenQuickCheck'
 import { ScreenSkmel } from './components/ScreenSkmel'
 import { ScreenVitals, emptyVitalDraft, type VitalDraft } from './components/ScreenVitals'
-import { getTranslation } from './data/translations'
-import type { AppState, PatientLang } from './types/medical'
+import { getTranslation, translations } from './data/translations'
+import type { AppState, CrewLang, PatientLang } from './types/medical'
 import { initialState, loadState, resetState, saveState } from './utils/storage'
 
 type IntakeTab = 'skmel' | 'vitals' | 'pain' | 'quick'
@@ -29,12 +29,14 @@ function App() {
     : state.screen === 'intake' && !state.patientLang
       ? 'patient-language'
       : state.screen
-  const displayLang: PatientLang = screen === 'intake' && !previewCrew
+  const displayLang: PatientLang | CrewLang = screen === 'intake' && !previewCrew
     ? state.patientLang ?? 'de'
     : state.crewLang ?? 'de'
   const t = getTranslation(displayLang)
-  const crewT = getTranslation(state.crewLang ?? 'de')
-  const dialogT = crewModalOpen ? crewT : t
+  const crewT = translations[state.crewLang ?? 'de']
+  const headerT = screen === 'intake' && tab === 'vitals' ? crewT : t
+  const intakeT = headerT
+  const dialogT = crewModalOpen || (screen === 'intake' && tab === 'vitals') ? crewT : t
   const handoverCount =
     state.skmelSelections.reduce((sum, item) => sum + item.optionIds.length, 0) +
     state.vitalHistory.length +
@@ -45,13 +47,15 @@ function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', state.theme === 'dark')
-    document.documentElement.lang = displayLang
-  }, [state.theme, displayLang])
+    document.documentElement.lang = screen === 'intake' && tab === 'vitals'
+      ? state.crewLang ?? displayLang
+      : displayLang
+  }, [state.theme, displayLang, screen, tab, state.crewLang])
 
   function updateState(next: AppState) {
     const result = saveState(next)
     setState(next)
-    const errorT = crewModalOpen ? crewT : t
+    const errorT = crewModalOpen || (screen === 'intake' && tab === 'vitals') ? crewT : t
     setStorageError(result.ok
       ? ''
       : result.reason === 'quota'
@@ -95,7 +99,7 @@ function App() {
         <span className="rounded-xl bg-red-700 p-3 text-white" aria-hidden="true"><HeartPulse size={28} /></span>
         <div>
           <h1 className="text-xl font-bold tracking-tight">CabinMed Assist</h1>
-          <p className="text-sm text-slate-600">{t.ui.appSubtitle}</p>
+          <p className="text-sm text-slate-600">{headerT.ui.appSubtitle}</p>
         </div>
         <div className="ml-auto flex w-full flex-wrap items-center gap-2 sm:w-auto">
           {screen === 'intake' && state.patientLang && (
@@ -105,7 +109,7 @@ function App() {
               aria-pressed={previewCrew}
               className="min-h-11 rounded-lg border border-slate-300 px-3 text-sm font-medium"
             >
-              {previewCrew ? t.header.showPatientLang : t.header.showCrewLang}
+              {previewCrew ? headerT.header.showPatientLang : headerT.header.showCrewLang}
             </button>
           )}
           <button
@@ -120,7 +124,7 @@ function App() {
           <button
             type="button"
             onClick={() => updateState({ ...state, theme: state.theme === 'dark' ? 'light' : 'dark' })}
-            aria-label={state.theme === 'dark' ? t.darkMode.toggleDark : t.darkMode.toggleLight}
+            aria-label={state.theme === 'dark' ? headerT.darkMode.toggleDark : headerT.darkMode.toggleLight}
             className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-300"
           >
             {state.theme === 'dark' ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
@@ -138,17 +142,17 @@ function App() {
           onSelect={(patientLang) => updateState({ ...state, patientLang, screen: 'intake' })}
         />
       )}
-      {screen === 'intake' && state.patientLang && (
+      {screen === 'intake' && state.patientLang && state.crewLang && (
         <section aria-labelledby="intake-title" className="w-full space-y-5">
           <button
             type="button"
             onClick={() => updateState({ ...state, screen: 'patient-language' })}
             className="min-h-12 rounded-lg px-2 font-medium text-red-700 underline underline-offset-2"
           >
-            ← {t.ui.back}
+            ← {intakeT.ui.back}
           </button>
-          <h2 id="intake-title" className="text-2xl font-bold">{t.intake.title}</h2>
-          <div role="tablist" aria-label={t.intake.title} className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
+          <h2 id="intake-title" className="text-2xl font-bold">{intakeT.intake.title}</h2>
+          <div role="tablist" aria-label={intakeT.intake.title} className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
             {(['skmel', 'vitals', 'pain', 'quick'] as const).map((current) => (
               <button
                 key={current}
@@ -160,7 +164,7 @@ function App() {
                 onClick={() => setTab(current)}
                 className={`min-h-14 rounded-lg px-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 ${tab === current ? 'bg-red-700 text-white' : 'bg-slate-100 text-slate-800'}`}
               >
-                {current === 'skmel' ? t.intake.skmelTab : current === 'vitals' ? t.intake.vitalsTab : current === 'pain' ? t.intake.painTab : t.intake.quickTab}
+                {current === 'skmel' ? t.intake.skmelTab : current === 'vitals' ? crewT.intake.vitalsTab : current === 'pain' ? t.intake.painTab : t.intake.quickTab}
               </button>
             ))}
           </div>
@@ -173,7 +177,7 @@ function App() {
           </div>
           <div id="panel-vitals" role="tabpanel" aria-labelledby="tab-vitals" hidden={tab !== 'vitals'}>
             <ScreenVitals
-              language={displayLang}
+              crewLang={state.crewLang}
               draft={vitalDraft}
               setDraft={setVitalDraft}
               history={state.vitalHistory}
@@ -193,9 +197,9 @@ function App() {
       {storageError && <p role="alert" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-950">{storageError}</p>}
 
       <footer className="mt-auto space-y-3 text-xs leading-5 text-slate-600">
-        <p>{t.ui.disclaimer}</p>
+        <p>{headerT.ui.disclaimer}</p>
         <button type="button" onClick={() => setConfirmation({ kind: 'reset' })} className="min-h-11 rounded-lg px-2 text-sm font-medium text-red-700 underline underline-offset-2">
-          {t.reset.button}
+          {headerT.reset.button}
         </button>
       </footer>
     </main>

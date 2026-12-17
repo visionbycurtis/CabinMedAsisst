@@ -956,11 +956,14 @@ export const translations = {
       confirm: 'Eliminar todo', cancel: 'Cancelar',
     },
   },
-} satisfies Record<PatientLang, Translation>
+} satisfies Record<PatientLang | CrewLang, Translation>
 
 // Fremde/alte Sprachcodes werden bewusst auf Englisch zurückgeführt.
+// Neue Crew-Sprachen benötigen nur einen Eintrag in translations und CrewLang.
 export function getTranslation(lang: string | null | undefined): Translation {
-  return lang === 'de' || lang === 'en' || lang === 'ja' || lang === 'es' ? translations[lang] : translations.en
+  return lang && Object.prototype.hasOwnProperty.call(translations, lang)
+    ? translations[lang as keyof typeof translations]
+    : translations.en
 }
 
 export function getSkmelOptionLabel(

@@ -1,7 +1,7 @@
 import { useState, type Dispatch, type FormEvent, type SetStateAction } from 'react'
 import { AlertTriangle } from 'lucide-react'
-import { getTranslation } from '../data/translations'
-import type { PatientLang, VitalEntry } from '../types/medical'
+import { translations } from '../data/translations'
+import type { CrewLang, VitalEntry } from '../types/medical'
 import { getVitalWarnings, worstSeverity } from '../utils/vitalWarnings'
 
 export interface VitalDraft {
@@ -80,7 +80,7 @@ export function entryFromDraft(
 }
 
 interface Props {
-  language: PatientLang
+  crewLang: CrewLang
   draft: VitalDraft
   setDraft: Dispatch<SetStateAction<VitalDraft>>
   history: VitalEntry[]
@@ -88,9 +88,9 @@ interface Props {
   onDelete: (id: string) => void
 }
 
-export function ScreenVitals({ language, draft, setDraft, history, onAdd, onDelete }: Props) {
-  const t = getTranslation(language)
-  const [formError, setFormError] = useState('')
+export function ScreenVitals({ crewLang, draft, setDraft, history, onAdd, onDelete }: Props) {
+  const t = translations[crewLang]
+  const [formError, setFormError] = useState<'invalidInput' | 'incompleteBp' | 'emptyMeasurement' | null>(null)
   const [glucoseMin, glucoseMax] = draft.bzUnit === 'mg/dL' ? [20, 600] : [1, 33.3]
   const fields: { key: NumericKey; label: string; min: number; max: number; step: string; presets: string[] }[] = [
     { key: 'sys', label: t.vitals.systolic, min: 60, max: 260, step: '1', presets: ['120', '140'] },
@@ -109,12 +109,12 @@ export function ScreenVitals({ language, draft, setDraft, history, onAdd, onDele
     event.preventDefault()
     const result = entryFromDraft(draft)
     if (result.error) {
-      setFormError(t.vitals[result.error])
+      setFormError(result.error)
       return
     }
     onAdd(result.entry)
     setDraft(emptyVitalDraft())
-    setFormError('')
+    setFormError(null)
   }
 
   const sortedHistory = [...history].sort((a, b) => b.timestamp.localeCompare(a.timestamp))
@@ -177,11 +177,12 @@ export function ScreenVitals({ language, draft, setDraft, history, onAdd, onDele
           id="vital-note"
           rows={3}
           maxLength={500}
+          placeholder={t.vitals.note}
           value={draft.note}
           onChange={(event) => setDraft((current) => ({ ...current, note: event.target.value }))}
           className="w-full rounded-lg border border-slate-400 p-3"
         />
-        {formError && <p role="alert" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-950">{formError}</p>}
+        {formError && <p role="alert" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-950">{t.vitals[formError]}</p>}
         <button type="submit" className="min-h-14 w-full rounded-xl bg-red-700 px-4 font-semibold text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
           {t.vitals.saveMeasurement}
         </button>
@@ -192,8 +193,8 @@ export function ScreenVitals({ language, draft, setDraft, history, onAdd, onDele
         {sortedHistory.length === 0 && <p className="text-sm text-slate-600">{t.intake.emptyHistory}</p>}
         <ol className="space-y-3">
           {sortedHistory.map((entry) => {
-            const severity = worstSeverity(entry, language)
-            const warnings = getVitalWarnings(entry, language)
+            const severity = worstSeverity(entry, crewLang)
+            const warnings = getVitalWarnings(entry, crewLang)
             return (
             <li
               key={entry.id}
@@ -201,7 +202,7 @@ export function ScreenVitals({ language, draft, setDraft, history, onAdd, onDele
             >
               <div className="flex items-start justify-between gap-2">
                 <time dateTime={entry.timestamp} className="font-semibold">
-                  {new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(entry.timestamp))}
+                  {new Intl.DateTimeFormat(crewLang, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(entry.timestamp))}
                 </time>
                 <button
                   type="button"

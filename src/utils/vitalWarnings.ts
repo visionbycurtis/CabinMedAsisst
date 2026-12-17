@@ -1,5 +1,5 @@
-import { getTranslation } from '../data/translations'
-import type { VitalEntry } from '../types/medical'
+import { translations } from '../data/translations'
+import type { CrewLang, VitalEntry } from '../types/medical'
 
 export type Severity = 'warning' | 'critical'
 
@@ -17,8 +17,8 @@ function parseSys(bp?: string): number | undefined {
 
 const MGDL_PER_MMOL = 18.0182
 
-export function getVitalWarnings(entry: VitalEntry, language: string): VitalWarning[] {
-  const t = getTranslation(language)
+export function getVitalWarnings(entry: VitalEntry, language: CrewLang): VitalWarning[] {
+  const t = translations[language]
   const warnings: VitalWarning[] = []
 
   if (entry.spo2 !== undefined) {
@@ -48,7 +48,7 @@ export function getVitalWarnings(entry: VitalEntry, language: string): VitalWarn
   return warnings
 }
 
-export function worstSeverity(entry: VitalEntry, language: string): Severity | null {
+export function worstSeverity(entry: VitalEntry, language: CrewLang): Severity | null {
   const warnings = getVitalWarnings(entry, language)
   if (warnings.some((warning) => warning.severity === 'critical')) return 'critical'
   if (warnings.length > 0) return 'warning'

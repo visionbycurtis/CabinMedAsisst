@@ -1,7 +1,7 @@
 export type CrewLang = 'de' | 'en'
 export const PATIENT_LANGS = [
   'en', 'de', 'ja', 'es', 'pl', 'cs', 'sk', 'hu', 'ro', 'uk',
-  'hr', 'sr', 'bs', 'sl',
+  'hr', 'sr', 'bs', 'sl', 'tr',
 ] as const
 export type PatientLang = (typeof PATIENT_LANGS)[number]
 export type Theme = 'light' | 'dark'

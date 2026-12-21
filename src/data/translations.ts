@@ -45,7 +45,7 @@ export const LANGUAGE_CHOICES = [
   { code: 'bs', name: 'Bosanski', available: true },
   { code: 'sl', name: 'Slovenščina', available: true },
   { code: 'fr', name: 'Français', available: false },
-  { code: 'tr', name: 'Türkçe', available: false },
+  { code: 'tr', name: 'Türkçe', available: true },
   { code: 'zh', name: '中文', available: false },
   { code: 'ar', name: 'العربية', available: false },
 ] as const

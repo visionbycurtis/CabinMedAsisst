@@ -27,6 +27,108 @@ export type PatientContent = {
 }
 
 export const additionalPatientTranslations = {
+  tr: {
+    ui: {
+      appSubtitle: 'Uçakta iletişim desteği',
+      back: 'Geri',
+      disclaimer: 'Yalnızca iletişim ve kayıt amacıyla kullanılır; doktor teşhisinin veya acil durum prosedürlerinin yerini almaz.',
+      storageFull: 'Cihazın depolama alanı dolu: değişiklikler uygulama kapatıldığında kaybolacaktır.',
+      storageUnavailable: 'Yerel depolama kullanılamıyor: değişiklikler uygulama kapatıldığında kaybolacaktır.',
+      resetFailed: 'Veriler silinemedi. Lütfen cihazın depolama alanını kontrol edin.',
+      unknownAnswer: 'Yanıt mevcut değil',
+    },
+    intake: {
+      title: 'Bilgileri kaydet',
+      skmelTab: 'Anket',
+      painTab: 'Ağrı',
+      quickTab: 'Hızlı sorular',
+      selectMultiple: 'Birden fazla yanıt seçebilirsiniz',
+    },
+    header: {
+      showCrewLang: 'Mürettebatın dilinde göster',
+      showPatientLang: 'Hastanın dilinde göster',
+    },
+    darkMode: {
+      toggleLight: 'Koyu modu aç',
+      toggleDark: 'Açık modu aç',
+    },
+    reset: {
+      button: 'Yerel verileri sil',
+      title: 'Tüm bilgiler silinsin mi?',
+      message: 'Yerel olarak kaydedilen tüm yanıtlar ve ölçümler kalıcı olarak silinecektir.',
+      confirm: 'Tümünü sil',
+      cancel: 'İptal',
+    },
+    skmel: {
+      s: {
+        label: 'S · Belirtiler',
+        question: 'Şu anda hangi şikâyetleriniz var?',
+        answers: ['Göğüs ağrısı', 'Nefes darlığı', 'Baş dönmesi', 'Bayılma', 'Bulantı', 'Kusma', 'Baş ağrısı', 'Karın ağrısı', 'Ateş', 'Kanama', 'Hâlsizlik'],
+      },
+      k: {
+        label: 'K · Hastalıklar (son 6 hafta)',
+        question: 'Son 6 haftada bir hastalık geçirdiniz veya ameliyat oldunuz mu?',
+        answers: ['Kalp hastalığı', 'Akciğer hastalığı', 'Diyabet', 'Nöbet / epilepsi', 'Enfeksiyon / ateş', 'Ameliyat', 'Başka bir hastalık'],
+      },
+      a: {
+        label: 'A · Alerjiler',
+        question: 'Alerjiniz var mı? Varsa neye karşı?',
+        answers: ['İlaçlar', 'Yiyecekler', 'Böcek sokmaları', 'Lateks', 'Başka bir alerji', 'Bilinmiyor'],
+      },
+      m: {
+        label: 'M · İlaçlar',
+        question: 'Hangi ilaçları düzenli kullanıyorsunuz veya bugün aldınız?',
+        answers: ['Düzenli kullanılan ilaçlar', 'Bugün alınan ilaçlar', 'Yeni bir ilaç', 'Ağrı kesici', 'İnsülin', 'Kan sulandırıcı', 'Astım inhaleri', 'Bilinmiyor'],
+      },
+      e: {
+        label: 'E · Olay',
+        question: 'Ne oldu?',
+        answers: ['Düşme', 'Yaralanma', 'Aniden başladı', 'Uçuş sırasında başladı', 'Uçuştan önce başladı', 'Bilinç kaybı', 'Nöbet', 'Başka bir olay'],
+      },
+      l: {
+        label: 'L · Son öğün / içecek / alkol',
+        question: 'En son ne zaman yemek yediniz veya bir şey içtiniz? Alkol aldınız mı?',
+        answers: ['Son öğün 2 saatten kısa süre önce', 'Son öğün 2–6 saat önce', 'Son öğün 6 saatten uzun süre önce', 'Bugün yemek yemedim', 'Su içtim', 'Alkol aldım', 'Bilinmiyor'],
+      },
+    },
+    pain: {
+      title: 'Ağrı',
+      prompt: 'Şu anda ağrınız ne kadar şiddetli (0–10)?',
+      scaleLabel: 'Ağrı ölçeği',
+      noPain: 'Ağrı yok',
+      worstPain: 'Hayal edilebilecek en şiddetli ağrı',
+      bodyTitle: 'Nereniz ağrıyor?',
+      front: 'Ön taraf',
+      back: 'Arka taraf',
+      selectedRegions: 'İşaretlenen bölgeler',
+      noneSelected: 'İşaretlenen bölge yok',
+      regions: {
+        head: 'Baş',
+        chest: 'Göğüs',
+        abdomen: 'Karın',
+        back: 'Sırt',
+        leftArm: 'Sol kol',
+        rightArm: 'Sağ kol',
+        leftLeg: 'Sol bacak',
+        rightLeg: 'Sağ bacak',
+      },
+    },
+    quickCheck: {
+      title: 'Hızlı sorular',
+      prompt: 'Acil sorular – bir yanıt seçin',
+      answeredAt: 'Yanıtlandı',
+      yes: 'Evet',
+      no: 'Hayır',
+      unclear: 'Bilmiyorum',
+      questions: {
+        freeBreathing: 'Rahatça nefes alabiliyor musunuz?',
+        chestPressure: 'Göğsünüzde ağrı veya baskı var mı?',
+        aloneOnBoard: 'Uçakta yalnız mı seyahat ediyorsunuz?',
+        needDoctor: 'Uçakta bir doktora ihtiyacınız var mı?',
+        betterOrWorse: 'Şu anda durumunuz kötüleşiyor mu?',
+      },
+    },
+  },
   pl: {
     ui: { appSubtitle: 'Pomoc w komunikacji na pokładzie', back: 'Wstecz', disclaimer: 'Wyłącznie pomoc w komunikacji i dokumentacji – nie zastępuje diagnozy lekarskiej ani procedur ratunkowych.', storageFull: 'Pamięć urządzenia jest pełna: zmiany zostaną utracone po zamknięciu aplikacji.', storageUnavailable: 'Nie można zapisać danych lokalnie: zmiany zostaną utracone po zamknięciu aplikacji.', resetFailed: 'Nie można usunąć danych. Sprawdź pamięć urządzenia.', unknownAnswer: 'Odpowiedź niedostępna' },
     intake: { title: 'Zapisz informacje', skmelTab: 'Kwestionariusz', painTab: 'Ból', quickTab: 'Szybkie pytania', selectMultiple: 'Można wybrać kilka odpowiedzi' },

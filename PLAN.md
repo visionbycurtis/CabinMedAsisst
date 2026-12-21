@@ -65,6 +65,7 @@ Ziel: eine mobile-first, web-first Kommunikations- und Dokumentationshilfe für 
 ## Phase 7: Weitere Patientensprachen
 
 - [x] PL, CS, SK, HU, RO, UK, HR, SR (lateinische Schrift), BS und SL als Patientensprachen aktivieren; Crew-Sprachen DE/EN beibehalten.
+- [x] Türkisch (`tr`) als weitere Patientensprache mit SKMEL, Schmerzskala, Sofort-Check und Bedienhinweisen aktivieren; vorhandenes Inline-SVG verwenden.
 - [x] Alle sechs SKMEL-Kategorien und Antwortoptionen, Schmerzskala, Körperregionen, Sofort-Check und patientenseitige Bedien-/Resettexte in den neuen Sprachen bereitstellen.
 - [x] Lokale Inline-SVG-Sprachkacheln ergänzen und gespeicherte Sprachcodes ohne Datenverlust laden.
 - [x] Vollständigkeit der Kategorien und Antwortanzahl beim TypeScript-Build bzw. Laden der Sprachdatei prüfen.

@@ -14,7 +14,7 @@ import type {
   Theme,
   VitalEntry,
 } from '../types/medical'
-import { BODY_REGIONS, QUICK_CHECK_IDS } from '../types/medical'
+import { BODY_REGIONS, PATIENT_LANGS, QUICK_CHECK_IDS } from '../types/medical'
 
 const STORAGE_KEY = 'cabinmed-assist:state:v1'
 const screens: AppScreen[] = ['crew-language', 'patient-language', 'intake']
@@ -39,7 +39,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 const isCrewLang = (value: unknown): value is CrewLang => value === 'de' || value === 'en'
 const isPatientLang = (value: unknown): value is PatientLang =>
-  value === 'de' || value === 'en' || value === 'ja' || value === 'es'
+  typeof value === 'string' && (PATIENT_LANGS as readonly string[]).includes(value)
 const isTheme = (value: unknown): value is Theme => value === 'light' || value === 'dark'
 const isQuickCheckAnswer = (value: unknown): value is QuickCheckAnswer =>
   value === 'yes' || value === 'no' || value === 'unclear'

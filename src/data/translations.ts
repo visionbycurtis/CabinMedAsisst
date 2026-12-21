@@ -1,4 +1,5 @@
 import type { BodyRegion, CrewLang, PatientLang, QuickCheckId, SkmelCategory } from '../types/medical'
+import { additionalPatientTranslations, type AdditionalPatientLang, type PatientContent } from './patientTranslations'
 
 // Stabile Antwort-IDs: Gespeicherte Auswahlen enthalten niemals übersetzte Texte.
 // Bei zeitlich exklusiven Antworten (z. B. letzte Mahlzeit) muss die UI in Phase 3
@@ -22,11 +23,27 @@ type SkmelTranslations = {
   }
 }
 
+export const ADDITIONAL_LANGUAGE_NAMES = {
+  pl: 'Polski', cs: 'Čeština', sk: 'Slovenčina', hu: 'Magyar', ro: 'Română',
+  uk: 'Українська', hr: 'Hrvatski', sr: 'Srpski (latinica)',
+  bs: 'Bosanski', sl: 'Slovenščina',
+} as const
+
 export const LANGUAGE_CHOICES = [
   { code: 'de', name: 'Deutsch', available: true },
   { code: 'en', name: 'English', available: true },
   { code: 'ja', name: '日本語', available: true },
   { code: 'es', name: 'Español', available: true },
+  { code: 'pl', name: 'Polski', available: true },
+  { code: 'cs', name: 'Čeština', available: true },
+  { code: 'sk', name: 'Slovenčina', available: true },
+  { code: 'hu', name: 'Magyar', available: true },
+  { code: 'ro', name: 'Română', available: true },
+  { code: 'uk', name: 'Українська', available: true },
+  { code: 'hr', name: 'Hrvatski', available: true },
+  { code: 'sr', name: 'Srpski (latinica)', available: true },
+  { code: 'bs', name: 'Bosanski', available: true },
+  { code: 'sl', name: 'Slovenščina', available: true },
   { code: 'fr', name: 'Français', available: false },
   { code: 'tr', name: 'Türkçe', available: false },
   { code: 'zh', name: '中文', available: false },
@@ -179,7 +196,7 @@ export interface Translation {
   }
 }
 
-export const translations = {
+const coreTranslations = {
   de: {
     ui: {
       appSubtitle: 'Kommunikationshilfe an Bord',
@@ -206,7 +223,7 @@ export const translations = {
     patientLanguage: {
       title: 'Patientensprache',
       prompt: 'Welche Sprache spricht die betroffene Person?',
-      options: { de: 'Deutsch', en: 'English', ja: '日本語', es: 'Español', fr: 'Français', tr: 'Türkçe', zh: '中文', ar: 'العربية' },
+      options: { de: 'Deutsch', en: 'English', ja: '日本語', es: 'Español', ...ADDITIONAL_LANGUAGE_NAMES, fr: 'Français', tr: 'Türkçe', zh: '中文', ar: 'العربية' },
     },
     intake: {
       title: 'Angaben erfassen',
@@ -400,7 +417,7 @@ export const translations = {
     patientLanguage: {
       title: 'Patient language',
       prompt: 'Which language does the patient speak?',
-      options: { de: 'Deutsch', en: 'English', ja: '日本語', es: 'Español', fr: 'Français', tr: 'Türkçe', zh: '中文', ar: 'العربية' },
+      options: { de: 'Deutsch', en: 'English', ja: '日本語', es: 'Español', ...ADDITIONAL_LANGUAGE_NAMES, fr: 'Français', tr: 'Türkçe', zh: '中文', ar: 'العربية' },
     },
     intake: {
       title: 'Record information',
@@ -594,7 +611,7 @@ export const translations = {
     patientLanguage: {
       title: '患者の言語',
       prompt: '患者の言語を選んでください。',
-      options: { de: 'Deutsch', en: 'English', ja: '日本語', es: 'Español', fr: 'Français', tr: 'Türkçe', zh: '中文', ar: 'العربية' },
+      options: { de: 'Deutsch', en: 'English', ja: '日本語', es: 'Español', ...ADDITIONAL_LANGUAGE_NAMES, fr: 'Français', tr: 'Türkçe', zh: '中文', ar: 'العربية' },
     },
     intake: {
       title: '情報を記録',
@@ -788,7 +805,7 @@ export const translations = {
     patientLanguage: {
       title: 'Idioma del paciente',
       prompt: '¿Qué idioma habla la persona afectada?',
-      options: { de: 'Deutsch', en: 'English', ja: '日本語', es: 'Español', fr: 'Français', tr: 'Türkçe', zh: '中文', ar: 'العربية' },
+      options: { de: 'Deutsch', en: 'English', ja: '日本語', es: 'Español', ...ADDITIONAL_LANGUAGE_NAMES, fr: 'Français', tr: 'Türkçe', zh: '中文', ar: 'العربية' },
     },
     intake: {
       title: 'Registrar información',
@@ -956,6 +973,47 @@ export const translations = {
       confirm: 'Eliminar todo', cancel: 'Cancelar',
     },
   },
+} satisfies Record<'de' | 'en' | 'ja' | 'es', Translation>
+
+function localizedCategory<C extends SkmelCategory>(
+  category: C,
+  content: PatientContent['skmel'][C],
+): Translation['skmel'][C] {
+  const ids = SKMEL_OPTION_IDS[category]
+  if (content.answers.length !== ids.length) {
+    throw new Error(`Unvollständige Antwortübersetzung für ${category}`)
+  }
+  const options = Object.fromEntries(ids.map((id, index) => [id, content.answers[index]]))
+  return { label: content.label, question: content.question, options } as Translation['skmel'][C]
+}
+
+const localizedPatients = Object.fromEntries(
+  Object.entries(additionalPatientTranslations).map(([code, content]) => [
+    code,
+    {
+      ...coreTranslations.en,
+      ui: { ...coreTranslations.en.ui, ...content.ui },
+      intake: { ...coreTranslations.en.intake, ...content.intake },
+      header: { ...coreTranslations.en.header, ...content.header },
+      darkMode: content.darkMode,
+      reset: content.reset,
+      skmel: {
+        s: localizedCategory('s', content.skmel.s),
+        k: localizedCategory('k', content.skmel.k),
+        a: localizedCategory('a', content.skmel.a),
+        m: localizedCategory('m', content.skmel.m),
+        e: localizedCategory('e', content.skmel.e),
+        l: localizedCategory('l', content.skmel.l),
+      },
+      pain: content.pain,
+      quickCheck: content.quickCheck,
+    } satisfies Translation,
+  ]),
+) as Record<AdditionalPatientLang, Translation>
+
+export const translations = {
+  ...coreTranslations,
+  ...localizedPatients,
 } satisfies Record<PatientLang | CrewLang, Translation>
 
 // Fremde/alte Sprachcodes werden bewusst auf Englisch zurückgeführt.

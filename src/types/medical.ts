@@ -1,5 +1,9 @@
 export type CrewLang = 'de' | 'en'
-export type PatientLang = 'en' | 'de' | 'ja' | 'es'
+export const PATIENT_LANGS = [
+  'en', 'de', 'ja', 'es', 'pl', 'cs', 'sk', 'hu', 'ro', 'uk',
+  'hr', 'sr', 'bs', 'sl',
+] as const
+export type PatientLang = (typeof PATIENT_LANGS)[number]
 export type Theme = 'light' | 'dark'
 
 // Sprachunabhängige Schlüssel für SKAMEL; bestehende gespeicherte IDs bleiben gültig.

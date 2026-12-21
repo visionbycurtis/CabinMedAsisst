@@ -5,7 +5,7 @@
 ## Funktionen
 
 - **Offline-First:** Nutzung ohne Netz; Eingaben und Verlauf bleiben lokal auf dem Gerät.
-- **Mehrsprachiger SKMEL-Fragebogen:** Deutsch, Englisch, Japanisch und Spanisch (DE / EN / JA / ES) für Patient:innen; Crew-Ansicht auf Deutsch oder Englisch.
+- **Mehrsprachiger SKMEL-Fragebogen:** DE, EN, JA, ES sowie PL, CS, SK, HU, RO, UK, HR, SR (lateinisch), BS und SL für Patient:innen; Crew-Ansicht weiterhin auf Deutsch oder Englisch.
 - **Vitalwerte-Verlauf:** Blutdruck (BP), Herzfrequenz (HR), Blutzucker (BZ), Sauerstoffsättigung (SpO₂), Temperatur (T) und Notizen mit Zeitstempeln erfassen und verwalten.
 - **Crew-Übersetzung auf einen Blick:** ausgefüllte Antworten und Messwerte kompakt anzeigen.
 - **Weitergabe:** Text kopieren, PNG exportieren und – sofern vom Gerät unterstützt – über die systemeigene Teilen-Funktion (z. B. AirDrop) teilen; andernfalls Datei herunterladen.
@@ -50,3 +50,5 @@ Danach können die Projekte mit `npx cap open ios` bzw. `npx cap open android` i
 Patientenangaben werden lokal gespeichert; bei gemeinsam genutzten Geräten müssen sie nach der Übergabe bewusst gelöscht werden. Exportierte Bilder und geteilte Dateien liegen außerhalb der App und müssen gesondert geschützt werden. **CabinMed Assist dient ausschließlich der Kommunikation und Dokumentation. Die App ersetzt weder eine ärztliche Diagnose noch eine medizinische Behandlung oder bestehende Notfallverfahren.**
 
 Warnfarben bei Vitalwerten sind **keine Diagnose oder medizinische Handlungsanweisung**; die Grenzwerte und Übersetzungen müssen vor operativem Einsatz fachlich geprüft werden.
+
+Die neu hinzugefügten Patientensprachen enthalten Fragebogen, Schmerzskala, Sofort-Check und zugehörige Bedienhinweise. Reine Crew-Bereiche bleiben DE/EN. **Medizinische Formulierungen müssen vor einem Einsatz mit Patient:innen von qualifizierten Muttersprachler:innen fachlich geprüft werden.**

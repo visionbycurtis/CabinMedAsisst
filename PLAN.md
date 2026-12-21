@@ -61,3 +61,11 @@ Ziel: eine mobile-first, web-first Kommunikations- und Dokumentationshilfe für 
 - [x] Auffällige Vitalwerte nach den vorgesehenen Schwellen im Verlauf, Crew-Modal und PNG farblich kennzeichnen; mmol/L bei BZ für die Prüfung umrechnen.
 - [x] Spanisch (`es`) als vierte Patientensprache mit Texten für alle Screens aktivieren.
 - [ ] Fachliche Bewertung der Warnschwellen, Übersetzungen und Warn-Darstellung auf echten Geräten abschließen (vor operativem Einsatz).
+
+## Phase 7: Weitere Patientensprachen
+
+- [x] PL, CS, SK, HU, RO, UK, HR, SR (lateinische Schrift), BS und SL als Patientensprachen aktivieren; Crew-Sprachen DE/EN beibehalten.
+- [x] Alle sechs SKMEL-Kategorien und Antwortoptionen, Schmerzskala, Körperregionen, Sofort-Check und patientenseitige Bedien-/Resettexte in den neuen Sprachen bereitstellen.
+- [x] Lokale Inline-SVG-Sprachkacheln ergänzen und gespeicherte Sprachcodes ohne Datenverlust laden.
+- [x] Vollständigkeit der Kategorien und Antwortanzahl beim TypeScript-Build bzw. Laden der Sprachdatei prüfen.
+- [ ] Medizinische Übersetzungen vor dem operativen Einsatz von qualifizierten Muttersprachler:innen fachlich prüfen und auf echten Geräten testen.

@@ -5,7 +5,7 @@
 ## Funktionen
 
 - **Offline-First:** Nutzung ohne Netz; Eingaben und Verlauf bleiben lokal auf dem Gerät.
-- **Mehrsprachiger SKMEL-Fragebogen:** DE, EN, JA, ES sowie PL, CS, SK, HU, RO, UK, HR, SR (lateinisch), BS, SL und TR für Patient:innen; Crew-Ansicht weiterhin auf Deutsch oder Englisch.
+- **Mehrsprachiger SKMEL-Fragebogen:** DE, EN, JA, ES sowie PL, CS, SK, HU, RO, UK, HR, SR (lateinisch), BS, SL, TR und EL für Patient:innen; Crew-Ansicht weiterhin auf Deutsch oder Englisch.
 - **Vitalwerte-Verlauf:** Blutdruck (BP), Herzfrequenz (HR), Blutzucker (BZ), Sauerstoffsättigung (SpO₂), Temperatur (T) und Notizen mit Zeitstempeln erfassen und verwalten.
 - **Crew-Übersetzung auf einen Blick:** ausgefüllte Antworten und Messwerte kompakt anzeigen.
 - **Weitergabe:** Text kopieren, PNG exportieren und – sofern vom Gerät unterstützt – über die systemeigene Teilen-Funktion (z. B. AirDrop) teilen; andernfalls Datei herunterladen.

@@ -26,7 +26,7 @@ type SkmelTranslations = {
 export const ADDITIONAL_LANGUAGE_NAMES = {
   pl: 'Polski', cs: 'Čeština', sk: 'Slovenčina', hu: 'Magyar', ro: 'Română',
   uk: 'Українська', hr: 'Hrvatski', sr: 'Srpski (latinica)',
-  bs: 'Bosanski', sl: 'Slovenščina',
+  bs: 'Bosanski', sl: 'Slovenščina', el: 'Ελληνικά',
 } as const
 
 export const LANGUAGE_CHOICES = [
@@ -46,6 +46,7 @@ export const LANGUAGE_CHOICES = [
   { code: 'sl', name: 'Slovenščina', available: true },
   { code: 'fr', name: 'Français', available: false },
   { code: 'tr', name: 'Türkçe', available: true },
+  { code: 'el', name: 'Ελληνικά', available: true },
   { code: 'zh', name: '中文', available: false },
   { code: 'ar', name: 'العربية', available: false },
 ] as const

@@ -119,6 +119,14 @@ export function FlagIcon({ code, width = 36, height = 24, ...props }: FlagIconPr
           <path fill="#fff" d="m39 12 1.5 4.7h5l-4 3 1.5 4.8-4-3-4 3 1.5-4.8-4-3h5z" />
         </>
       )}
+      {code === 'el' && (
+        <>
+          <path fill="#0D5EAF" d="M0 0h60v40H0z" />
+          <path fill="#fff" d="M0 4.444h60v4.445H0zm0 8.889h60v4.445H0zm0 8.889h60v4.445H0zm0 8.889h60v4.445H0z" />
+          <path fill="#0D5EAF" d="M0 0h22.222v22.222H0z" />
+          <path fill="#fff" d="M8.889 0h4.444v22.222H8.889zM0 8.889h22.222v4.444H0z" />
+        </>
+      )}
       {code === 'zh' && (
         <>
           <path fill="#DE2910" d="M0 0h60v40H0z" />
